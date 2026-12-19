@@ -1,0 +1,169 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Custom Design · Artistica Jewelry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .swatch-grid-6 {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+      margin: 32px 0 40px;
+    }
+    @media (max-width: 768px) {
+      .swatch-grid-6 { grid-template-columns: repeat(3, 1fr); }
+    }
+    .swatch-card {
+      background: #FFF;
+      border: 1px solid var(--color-card-border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      text-align: center;
+      box-shadow: var(--shadow-subtle);
+    }
+    .swatch-circle-lg {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      border: 1px solid rgba(0,0,0,0.15);
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .swatch-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--color-forest);
+      display: block;
+    }
+    .swatch-hex {
+      font-size: 11px;
+      color: #777;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar-utama">
+    <div class="nav-isi">
+      <a href="index.html" class="brand-logo" data-nav="Home">
+        <span class="brand-nama">Artistica Jewelry</span>
+        <span class="brand-tagline">Sustainable Handcrafted Glass</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links-desktop">
+        <a href="index.html" class="nav-link" data-nav="Home">Home</a>
+        <a href="how-its-made.html" class="nav-link nav-khusus-b" data-nav="How It's Made">How It's Made</a>
+        <a href="glasswaste-value.html" class="nav-link nav-khusus-b" data-nav="Glasswaste Value?">Glasswaste Value?</a>
+        <a href="collection.html" class="nav-link" data-nav="Collection">Collection</a>
+        <a href="the-glass-collection.html" class="nav-link" data-nav="The Glass Collection">The Glass Collection</a>
+        <a href="wholesale.html" class="nav-link" data-nav="Wholesales">Wholesales</a>
+        <a href="jewelry-class.html" class="nav-link" data-nav="Jewelry Class">Jewelry Class</a>
+        <a href="reviews.html" class="nav-link" data-nav="Review">Review</a>
+        <a href="our-story.html" class="nav-link" data-nav="Our Story">Our Story</a>
+      </nav>
+
+      <div class="nav-aksi-kanan">
+        <div class="nav-favorit-counter" title="Jumlah Favorit" aria-label="Jumlah Produk Favorit">
+          <span class="icon-favorit">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </span>
+          <span class="jumlah-favorit" id="badge-jumlah-favorit">0</span>
+        </div>
+        <button type="button" class="btn-hamburger" id="btn-hamburger" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="nav-drawer-mobile">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="halaman-mandiri section-tambahan">
+    <div class="kontainer">
+      <div class="section-header">
+        <span class="section-eyebrow">Bespoke Jewelry Service</span>
+        <h1 class="section-title">Custom Design</h1>
+        <p class="section-subtitle">Wujudkan perhiasan impian dengan sentuhan personal, perak 925 tempaan tangan, dan pilihan warna batu kaca daur ulang berfaset.</p>
+      </div>
+
+      <div class="editorial-grid-2" style="margin: 48px 0; align-items: center;">
+        <div class="photo-frame-wrap">
+          <img src="https://images.unsplash.com/photo-1531995811006-35cb42e1a022?auto=format&fit=crop&w=800&q=80" alt="Layanan Custom Jewelry Artistica">
+        </div>
+        <div>
+          <h2 style="font-family: var(--font-heading); font-size: 28px; color: var(--color-forest); margin-bottom: 12px;">Kolaborasi Desain Bersama Artisan</h2>
+          <p style="font-size: 15px; color: #555; line-height: 1.8; margin-bottom: 16px;">
+            Setiap cerita personal layak diabadikan dalam bentuk perhiasan bermakna. Mulai dari cincin pernikahan ramah lingkungan, liontin monogram kenangan, hingga set perhiasan keluarga. Tim perancang Artistica akan memandu Anda mulai dari sketsa konsep 2D, pemodelan proporsi, hingga penempaan akhir.
+          </p>
+          <ul style="font-size: 14px; color: #444; line-height: 2; margin-bottom: 24px;">
+            <li>&#10003; Pemilihan logam dasar: Perak Sterling 925 atau Emas 18K</li>
+            <li>&#10003; Pemotongan faset kaca kustom (Emerald cut, Round, Pear, Cushion)</li>
+            <li>&#10003; Waktu pengerjaan bespoke: 14–21 hari kerja</li>
+          </ul>
+          <a href="https://wa.me/6281703553530?text=Halo%20Artistica%20Jewelry,%20saya%20tertarik%20konsultasi%20layanan%20Custom%20Design" target="_blank" class="tombol-utama" style="padding: 14px 32px;" data-nav="WhatsApp Custom">KONSULTASI VIA WHATSAPP &rarr;</a>
+        </div>
+      </div>
+
+      <!-- 6 SWATCHES WARNA KACA WAJIB SESUAI MANDAT -->
+      <div style="margin-top: 64px;">
+        <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+          <h3 style="font-family: var(--font-heading); font-size: 26px; color: var(--color-forest); margin-bottom: 8px;">Pilihan Warna Batu Kaca Daur Ulang</h3>
+          <p style="font-size: 14px; color: #666;">Enam palet warna alami hasil kurasi limbah pecahan botol laut dan kaca arsitektural pilihan kami:</p>
+        </div>
+
+        <div class="swatch-grid-6">
+          <div class="swatch-card">
+            <div class="swatch-circle-lg" style="background: #E8F4F8;"></div>
+            <span class="swatch-name">Clear</span>
+            <span class="swatch-hex">Bening Jernih</span>
+          </div>
+
+          <div class="swatch-card">
+            <div class="swatch-circle-lg" style="background: #76BDCE;"></div>
+            <span class="swatch-name">Aqua</span>
+            <span class="swatch-hex">Biru Muda Laut</span>
+          </div>
+
+          <div class="swatch-card">
+            <div class="swatch-circle-lg" style="background: #3AAFA9;"></div>
+            <span class="swatch-name">Turquoise</span>
+            <span class="swatch-hex">Toska Pantai</span>
+          </div>
+
+          <div class="swatch-card">
+            <div class="swatch-circle-lg" style="background: #2C5E43;"></div>
+            <span class="swatch-name">Emerald</span>
+            <span class="swatch-hex">Hijau Botol Tua</span>
+          </div>
+
+          <div class="swatch-card">
+            <div class="swatch-circle-lg" style="background: #1B4965;"></div>
+            <span class="swatch-name">Cobalt</span>
+            <span class="swatch-hex">Biru Kobalt Dalam</span>
+          </div>
+
+          <div class="swatch-card">
+            <div class="swatch-circle-lg" style="background: #B87333;"></div>
+            <span class="swatch-name">Amber</span>
+            <span class="swatch-hex">Madu Keemasan</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer-utama" style="background: #25382E; color: #FFF; padding: 48px 0 24px; text-align: center; font-size: 12px; color: #8F9D95;">
+    &copy; 2026 Artistica Jewelry · Prototipe Riset Desain Berkelanjutan · Hubungi kami: +62 817 0355 3530
+  </footer>
+
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

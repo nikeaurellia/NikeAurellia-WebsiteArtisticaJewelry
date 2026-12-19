@@ -1,0 +1,183 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customer Reviews &amp; Testimonials · Artistica Jewelry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .rating-summary-card {
+      background: #FFF;
+      border: 1px solid var(--color-card-border);
+      border-radius: var(--radius-md);
+      padding: 40px;
+      margin: 40px auto 56px;
+      max-width: 800px;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 48px;
+      align-items: center;
+      box-shadow: var(--shadow-subtle);
+    }
+    @media (max-width: 700px) {
+      .rating-summary-card { grid-template-columns: 1fr; text-align: center; }
+    }
+    .score-big {
+      font-size: 56px;
+      font-weight: 700;
+      color: var(--color-forest);
+      line-height: 1;
+    }
+    .stars-gold {
+      color: #E5A93C;
+      font-size: 20px;
+      margin: 8px 0;
+    }
+    .reviews-list-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-bottom: 64px;
+    }
+    @media (max-width: 768px) {
+      .reviews-list-grid { grid-template-columns: 1fr; }
+    }
+    .review-item-card {
+      background: #FFF;
+      border: 1px solid var(--color-card-border);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      box-shadow: var(--shadow-subtle);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar-utama">
+    <div class="nav-isi">
+      <a href="index.html" class="brand-logo" data-nav="Home">
+        <span class="brand-nama">Artistica Jewelry</span>
+        <span class="brand-tagline">Sustainable Handcrafted Glass</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links-desktop">
+        <a href="index.html" class="nav-link" data-nav="Home">Home</a>
+        <a href="how-its-made.html" class="nav-link nav-khusus-b" data-nav="How It's Made">How It's Made</a>
+        <a href="glasswaste-value.html" class="nav-link nav-khusus-b" data-nav="Glasswaste Value?">Glasswaste Value?</a>
+        <a href="collection.html" class="nav-link" data-nav="Collection">Collection</a>
+        <a href="the-glass-collection.html" class="nav-link" data-nav="The Glass Collection">The Glass Collection</a>
+        <a href="wholesale.html" class="nav-link" data-nav="Wholesales">Wholesales</a>
+        <a href="jewelry-class.html" class="nav-link" data-nav="Jewelry Class">Jewelry Class</a>
+        <a href="reviews.html" class="nav-link aktif" data-nav="Review">Review</a>
+        <a href="our-story.html" class="nav-link" data-nav="Our Story">Our Story</a>
+      </nav>
+
+      <div class="nav-aksi-kanan">
+        <div class="nav-favorit-counter" title="Jumlah Favorit" aria-label="Jumlah Produk Favorit">
+          <span class="icon-favorit">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </span>
+          <span class="jumlah-favorit" id="badge-jumlah-favorit">0</span>
+        </div>
+        <button type="button" class="btn-hamburger" id="btn-hamburger" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="nav-drawer-mobile">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="halaman-mandiri section-tambahan">
+    <div class="kontainer">
+      <div class="section-header">
+        <span class="section-eyebrow">CUSTOMER STORIES</span>
+        <h1 class="section-title">What Our Customers Say</h1>
+        <p class="section-subtitle">Baca pengalaman pelanggan saat memilih perhiasan dan mengikuti workshop Artistica.</p>
+      </div>
+
+      <!-- RINGKASAN RATING 5.0 GOOGLE -->
+      <div class="rating-summary-card">
+        <div style="text-align: center; border-right: 1px solid #EFEAE0; padding-right: 24px;">
+          <div class="score-big">5.0</div>
+          <div class="stars-gold">★★★★★</div>
+          <span style="font-size: 13px; font-weight: 700; color: var(--color-forest);">5.0 Google Rating</span>
+          <div style="font-size: 11px; color: #777; margin-top: 4px;">Berdasarkan ulasan pelanggan</div>
+        </div>
+
+        <div>
+          <h3 style="font-family: var(--font-heading); font-size: 20px; color: var(--color-forest); margin: 0 0 12px;">Distribusi Penilaian</h3>
+          <div style="font-size: 13px; color: #555; line-height: 2;">
+            <div>5 Bintang: <strong>98%</strong> · Sangat Puas</div>
+            <div>4 Bintang: <strong>2%</strong> · Puas</div>
+            <div>3 Bintang: <strong>0%</strong></div>
+            <div>1-2 Bintang: <strong>0%</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAFTAR ULASAN OTENTIK REPRESENTATIF -->
+      <div class="reviews-list-grid">
+        <div class="review-item-card">
+          <div class="stars-gold" style="font-size: 16px;">★★★★★</div>
+          <h4 style="font-family: var(--font-heading); font-size: 18px; margin: 6px 0; color: var(--color-forest);">Cincin Tirta: Kilau Faset yang Tak Terduga</h4>
+          <p style="font-size: 14px; color: #555; line-height: 1.7; margin-bottom: 16px;">
+            "Awalnya tidak menyangka batu cincin ini berasal dari limbah pecahan botol. Fasetnya sangat jernih dan menangkap cahaya hijau zamrud yang sangat mewah saat terkena sinar matahari sore."
+          </p>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; color: #888;">
+            <span><strong>Dian Setyorini</strong> · Pembeli Terverifikasi</span>
+            <span>12 Oktober 2026</span>
+          </div>
+        </div>
+
+        <div class="review-item-card">
+          <div class="stars-gold" style="font-size: 16px;">★★★★★</div>
+          <h4 style="font-family: var(--font-heading); font-size: 18px; margin: 6px 0; color: var(--color-forest);">Pengalaman Workshop yang Sangat Membuka Wawasan</h4>
+          <p style="font-size: 14px; color: #555; line-height: 1.7; margin-bottom: 16px;">
+            "Mengikuti Weekend Class di studio Surabaya bersama rekan kerja. Bimbingan pengrajinnya sangat sabar. Saya berhasil membuat cincin perak sendiri yang sekarang jadi perhiasan favorit saya."
+          </p>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; color: #888;">
+            <span><strong>Kartika Anggraeni</strong> · Peserta Jewelry Class</span>
+            <span>28 September 2026</span>
+          </div>
+        </div>
+
+        <div class="review-item-card">
+          <div class="stars-gold" style="font-size: 16px;">★★★★★</div>
+          <h4 style="font-family: var(--font-heading); font-size: 18px; margin: 6px 0; color: var(--color-forest);">Kalung Embun: Sangat Ringan dan Halus</h4>
+          <p style="font-size: 14px; color: #555; line-height: 1.7; margin-bottom: 16px;">
+            "Rantai perak 925 sangat halus dan liontin tetes airnya tampak seperti embun sungguhan. Menghargai sekali sertifikat BPJPH dan kemasan ramah lingkungannya."
+          </p>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; color: #888;">
+            <span><strong>Nadia Paramitha</strong> · Pembeli Terverifikasi</span>
+            <span>15 Agustus 2026</span>
+          </div>
+        </div>
+
+        <div class="review-item-card">
+          <div class="stars-gold" style="font-size: 16px;">★★★★★</div>
+          <h4 style="font-family: var(--font-heading); font-size: 18px; margin: 6px 0; color: var(--color-forest);">Kemitraan Wholesale Butik di Singapura</h4>
+          <p style="font-size: 14px; color: #555; line-height: 1.7; margin-bottom: 16px;">
+            "Telah memesan 3 batch koleksi cincin & anting untuk butik kurasi kami di Bugis Junction. Standar kontrol kualitas sangat konsisten dan pengiriman DHL tepat waktu."
+          </p>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; color: #888;">
+            <span><strong>Tan Wei Ling</strong> · Retail Partner Singapura</span>
+            <span>4 Juli 2026</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer-utama" style="background: #25382E; color: #FFF; padding: 48px 0 24px; text-align: center; font-size: 12px; color: #8F9D95;">
+    &copy; 2026 Artistica Jewelry · Prototipe Riset Desain Berkelanjutan
+  </footer>
+
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

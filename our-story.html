@@ -1,0 +1,265 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our Story · Sejarah Sejak 2003 · Artistica Jewelry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .story-hero-full {
+      background: linear-gradient(rgba(30,40,35,0.5), rgba(30,40,35,0.75)), url('https://i.pinimg.com/1200x/94/35/ec/9435ec1558be3f48233cd04c3d43f5a1.jpg?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+      color: #FFF;
+      padding: 120px 24px 100px;
+      text-align: center;
+    }
+    .story-hero-full h1 {
+      font-family: var(--font-heading);
+      font-size: 44px;
+      color: #FFF;
+      margin: 0 0 16px;
+    }
+
+    /* 5 STATISTIK RESMI */
+    .stats-bar-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+      margin: -40px auto 64px;
+      max-width: 1080px;
+      padding: 0 24px;
+      position: relative;
+      z-index: 2;
+    }
+    @media (max-width: 900px) {
+      .stats-bar-5 { grid-template-columns: repeat(2, 1fr); margin-top: 24px; }
+    }
+    @media (max-width: 500px) {
+      .stats-bar-5 { grid-template-columns: 1fr; }
+    }
+    .stat-pill-box {
+      background: #FFF;
+      border: 1px solid var(--color-card-border);
+      border-radius: var(--radius-md);
+      padding: 24px 16px;
+      text-align: center;
+      box-shadow: var(--shadow-medium);
+    }
+    .stat-pill-val {
+      font-family: var(--font-heading);
+      font-size: 32px;
+      color: var(--color-forest);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .stat-pill-lbl {
+      font-size: 12px;
+      color: var(--color-brown);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    /* MILESTONE LIST */
+    .milestone-timeline {
+      max-width: 800px;
+      margin: 48px auto;
+      border-left: 2px solid var(--color-forest);
+      padding-left: 32px;
+    }
+    .ms-item {
+      position: relative;
+      margin-bottom: 36px;
+    }
+    .ms-item::before {
+      content: '';
+      position: absolute;
+      left: -39px;
+      top: 4px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--color-forest);
+      border: 3px solid #FAF8F5;
+    }
+    .ms-year {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--color-brown);
+      letter-spacing: 1px;
+    }
+    .ms-title {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      color: var(--color-forest);
+      margin: 4px 0 8px;
+    }
+    .ms-desc {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.7;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar-utama">
+    <div class="nav-isi">
+      <a href="index.html" class="brand-logo" data-nav="Home">
+        <span class="brand-nama">Artistica Jewelry</span>
+        <span class="brand-tagline">Sustainable Handcrafted Glass</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links-desktop">
+        <a href="index.html" class="nav-link" data-nav="Home">Home</a>
+        <a href="how-its-made.html" class="nav-link nav-khusus-b" data-nav="How It's Made">How It's Made</a>
+        <a href="glasswaste-value.html" class="nav-link nav-khusus-b" data-nav="Glasswaste Value?">Glasswaste Value?</a>
+        <a href="collection.html" class="nav-link" data-nav="Collection">Collection</a>
+        <a href="the-glass-collection.html" class="nav-link" data-nav="The Glass Collection">The Glass Collection</a>
+        <a href="wholesale.html" class="nav-link" data-nav="Wholesales">Wholesales</a>
+        <a href="jewelry-class.html" class="nav-link" data-nav="Jewelry Class">Jewelry Class</a>
+        <a href="reviews.html" class="nav-link" data-nav="Review">Review</a>
+        <a href="our-story.html" class="nav-link aktif" data-nav="Our Story">Our Story</a>
+      </nav>
+
+      <div class="nav-aksi-kanan">
+        <div class="nav-favorit-counter" title="Jumlah Favorit" aria-label="Jumlah Produk Favorit">
+          <span class="icon-favorit">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </span>
+          <span class="jumlah-favorit" id="badge-jumlah-favorit">0</span>
+        </div>
+        <button type="button" class="btn-hamburger" id="btn-hamburger" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="nav-drawer-mobile">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="story-hero-full">
+      <div class="kontainer">
+        <span style="font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: #A8B5A0; display: block; margin-bottom: 12px;">Founded 2003 · Surabaya, East Java</span>
+        <h1>OUR STORY</h1>
+        <p style="font-family: var(--font-subheading); font-size: 24px; font-style: italic; color: #E8DDCD;">"Born from a Shared Mission &amp; Love for Handmade"</p>
+      </div>
+    </section>
+
+    <!-- 5 STATISTIK RESMI WAJIB -->
+    <div class="stats-bar-5">
+      <div class="stat-pill-box">
+        <div class="stat-pill-val">2003</div>
+        <div class="stat-pill-lbl">Year Founded</div>
+      </div>
+      <div class="stat-pill-box">
+        <div class="stat-pill-val">20+</div>
+        <div class="stat-pill-lbl">Years Exporting</div>
+      </div>
+      <div class="stat-pill-box">
+        <div class="stat-pill-val">238+</div>
+        <div class="stat-pill-lbl">Active Designs</div>
+      </div>
+      <div class="stat-pill-box">
+        <div class="stat-pill-val">10+</div>
+        <div class="stat-pill-lbl">Countries Served</div>
+      </div>
+      <div class="stat-pill-box">
+        <div class="stat-pill-val">5.0</div>
+        <div class="stat-pill-lbl">Google Rating</div>
+      </div>
+    </div>
+
+    <!-- NARASI & MILESTONES -->
+    <div class="kontainer" style="max-width: 900px; padding-bottom: 80px;">
+      <div style="text-align: justify; margin-bottom: 48px;">
+        <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--color-brown);">A Two-Decade Journey</span>
+        <h2 style="font-family: var(--font-heading); font-size: 34px; color: var(--color-forest); margin: 6px 0 16px;">Born from a Shared Mission </h2>
+        <p style="font-size: 15.5px; color: #555; line-height: 1.8;">
+          Artistica Jewelry was founded in Surabaya, Indonesia, in 2003 by two individuals with a shared passion and love for craftsmanship, one from Norway and the other from Indonesia. They were united by a single mission: to introduce Indonesian handcrafted sterling silver jewelry to the global market without compromising authenticity, quality, or the value of traditional craftsmanship. <p></P>
+
+Surabaya is Indonesia's second-largest city and the main port in the eastern part of the country. It is widely recognized as a manufacturing hub with a distinct character from Bali's tourism industry. Our workshop is located in the Purang Sewu area of Gunung, where our silversmiths handcraft each piece, combining traditional Indonesian metalworking techniques with modern casting and finishing equipment.<p></P>
+
+What began as a small studio has grown into a registered jewelry manufacturer supplying boutiques and brands across Singapore, the United States, Europe, Japan, and Australia. Today, CV Infinity Multicorp is also the first and only jewelry manufacturer in Indonesia to hold an official government Halal certification issued by BPJPH, covering all 12 jewelry product categories.<p></P>
+
+As Artistica continues to grow, so does its vision of creating a jewelry industry that is more responsible towards the environment. Sustainability has become an integral part of Artistica's values and ongoing development, particularly through the reuse of discarded materials, including waste glass, and transforming them into jewelry. At Artistica, materials are valued not only for their origins but also for the potential they hold when shaped through creativity, craftsmanship, and thoughtful processes. Through this approach, Artistica aims to show that materials once considered worthless can be given a second life, transformed into something beautiful, functional, and artistically valuable.
+        </p>
+      </div>
+
+      <!-- TIMELINE MILESTONE WAJIB -->
+      <h3 style="font-family: var(--font-heading); font-size: 26px; color: var(--color-forest); margin-bottom: 24px; text-align: center;">Milestones Perjalanan Kami</h3>
+      <div class="milestone-timeline">
+        <div class="ms-item">
+          <div class="ms-year">2003</div>
+          <h4 class="ms-title">Founded in Surabaya</h4>
+          <p class="ms-desc">Studio pertama didirikan dengan 3 perajin perak tradisional yang fokus pada eksplorasi bentuk-bentuk organik alam.</p>
+        </div>
+
+        <div class="ms-item">
+          <div class="ms-year">2006</div>
+          <h4 class="ms-title">International Exhibitions Debut</h4>
+          <p class="ms-desc">Memulai langkah di kancah pameran desain internasional di Hong Kong dan Singapura, memperkenalkan perhiasan perak daur ulang Indonesia.</p>
+        </div>
+
+        <div class="ms-item">
+          <div class="ms-year">2010</div>
+          <h4 class="ms-title">OEM and Private Label Expansion</h4>
+          <p class="ms-desc">Memperluas layanan kemitraan manufaktur etis untuk butik butik kurasi di Eropa, Amerika Serikat, dan Australia.</p>
+        </div>
+
+        <div class="ms-item">
+          <div class="ms-year">2018</div>
+          <h4 class="ms-title">Puspavarna Collection Launch</h4>
+          <p class="ms-desc">Meluncurkan lini perhiasan ikonik faset kaca laut aneka warna yang memenangkan penghargaan desain kriya berkelanjutan.</p>
+        </div>
+
+        <div class="ms-item">
+          <div class="ms-year">2026</div>
+          <h4 class="ms-title">BPJPH Halal Certification</h4>
+          <p class="ms-desc">Memperoleh Sertifikasi Halal resmi BPJPH Indonesia (ID35110052115340426) sebagai wujud jaminan rantai pasok material yang bersih dan etis.</p>
+        </div>
+      </div>
+
+      <!-- NILAI KAMI (OUR VALUES) -->
+      <div style="background: #FFF; border: 1px solid var(--color-card-border); border-radius: var(--radius-md); padding: 40px; margin-top: 64px;">
+        <h3 style="font-family: var(--font-heading); font-size: 24px; color: var(--color-forest); margin: 0 0 20px; text-align: center;">Our Core Values</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; font-size: 14px; color: #555; line-height: 1.8;">
+          <div>
+            <strong style="color: var(--color-forest);">Authentic Craftsmanship:</strong> Setiap sambungan, dudukan, dan faset dikerjakan tangan oleh artisan ahli tanpa cetak massal mesin plastik.
+          </div>
+          <div>
+            <strong style="color: var(--color-forest);">Cultural Heritage:</strong> Menjaga tradisi logam perak Jawa Timur tetap hidup dan relevan di pasar mode modern global.
+          </div>
+          <div>
+            <strong style="color: var(--color-forest);">Sustainable Practices:</strong> 100% menggunakan kaca limbah terpilih dan perak daur ulang tersertifikasi aman.
+          </div>
+          <div>
+            <strong style="color: var(--color-forest);">Global Recognition:</strong> Karya Artistica telah hadir di pameran perhiasan Paris, Italia, Jepang, dan Amerika Serikat.
+          </div>
+        </div>
+      </div>
+
+      <!-- WORK WITH US / READY TO PARTNER -->
+      <div style="text-align: center; margin-top: 64px; padding: 40px; background: #FAF8F5; border-radius: var(--radius-md); border: 1px solid var(--color-card-border);">
+        <h3 style="font-family: var(--font-heading); font-size: 26px; color: var(--color-forest); margin: 0 0 12px;">Ready to Partner with Us?</h3>
+        <p style="font-size: 14.5px; color: #666; max-width: 540px; margin: 0 auto 24px;">
+          Jelajahi peluang kemitraan wholesale atau konsultasikan pembuatan perhiasan kustom Anda bersama tim kami.
+        </p>
+        <a href="wholesale.html" class="tombol-utama" style="padding: 14px 32px;" data-nav="Wholesale">HUBUNGI KAMI UNTUK KEMITRAAN &rarr;</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer-utama" style="background: #25382E; color: #FFF; padding: 48px 0 24px; text-align: center; font-size: 12px; color: #8F9D95;">
+    &copy; 2026 Artistica Jewelry · Prototipe Riset Desain Berkelanjutan · Motto: Love for Handmade
+  </footer>
+
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

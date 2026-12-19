@@ -1,0 +1,144 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Us · Artistica Jewelry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="kondisi-b">
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar-utama">
+    <div class="nav-isi">
+      <a href="index.html" class="brand-logo" data-nav="Home">
+        <span class="brand-nama">Artistica Jewelry</span>
+        <span class="brand-tagline">Sustainable Handcrafted Glass</span>
+      </a>
+
+      <!-- Menu Navigasi Desktop -->
+      <nav class="nav-links" id="nav-links-desktop">
+        <a href="index.html" class="nav-link" data-nav="Home">Home</a>
+        <a href="how-its-made.html" class="nav-link nav-khusus-b" data-nav="How It's Made">How It's Made</a>
+        <a href="koleksi.html" class="nav-link" data-nav="Koleksi">Koleksi</a>
+        <a href="custom-design.html" class="nav-link" data-nav="Custom Design">Custom Design</a>
+        <a href="wholesale.html" class="nav-link" data-nav="Wholesales">Wholesales</a>
+        <a href="jewelry-class.html" class="nav-link" data-nav="Jewelry Class">Jewelry Class</a>
+        <a href="ulasan.html" class="nav-link" data-nav="Ulasan">Ulasan</a>
+        <a href="about-us.html" class="nav-link nav-khusus-b aktif" data-nav="About Us">About Us</a>
+        <a href="kontak.html" class="nav-link" data-nav="Kontak">Kontak</a>
+      </nav>
+
+      <div class="nav-aksi-kanan">
+        <!-- Penghitung Favorit di Navbar -->
+        <div class="nav-favorit-counter" title="Jumlah Favorit" aria-label="Jumlah Produk Favorit">
+          <span class="icon-favorit">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </span>
+          <span class="jumlah-favorit" id="badge-jumlah-favorit">0</span>
+        </div>
+
+        <!-- Tombol Hamburger Mobile -->
+        <button type="button" class="btn-hamburger" id="btn-hamburger" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="nav-drawer-mobile">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Drawer Menu Navigasi Mobile -->
+    <div id="nav-drawer-mobile" class="nav-drawer-mobile" aria-hidden="true">
+      <nav class="nav-links-mobile">
+        <a href="index.html" class="nav-link-mobile" data-nav="Home">Home</a>
+        <a href="how-its-made.html" class="nav-link-mobile nav-khusus-b" data-nav="How It's Made">How It's Made</a>
+        <a href="koleksi.html" class="nav-link-mobile" data-nav="Koleksi">Koleksi</a>
+        <a href="custom-design.html" class="nav-link-mobile" data-nav="Custom Design">Custom Design</a>
+        <a href="wholesale.html" class="nav-link-mobile" data-nav="Wholesales">Wholesales</a>
+        <a href="jewelry-class.html" class="nav-link-mobile" data-nav="Jewelry Class">Jewelry Class</a>
+        <a href="ulasan.html" class="nav-link-mobile" data-nav="Ulasan">Ulasan</a>
+        <a href="about-us.html" class="nav-link-mobile nav-khusus-b aktif" data-nav="About Us">About Us</a>
+        <a href="kontak.html" class="nav-link-mobile" data-nav="Kontak">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Konten Utama: About Us -->
+  <main class="halaman-mandiri section-tambahan">
+    <div class="kontainer">
+      <div class="section-header">
+        <span class="section-eyebrow">Tentang Kami</span>
+        <h1 class="section-title">About Us</h1>
+        <p class="section-subtitle">Dedikasi Artistica Jewelry terhadap keindahan abadi dan keberlanjutan bumi.</p>
+      </div>
+      <div class="placeholder-kerangka-box">
+        <p class="placeholder-teks-isi">Kisah perjalanan, nilai filosofis, dan komitmen para artisan kami akan ditampilkan di bagian ini.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer Halaman -->
+  <footer class="footer-utama">
+    <div class="kontainer">
+      <p class="footer-brand">Artistica Jewelry</p>
+      <p class="disclaimer-footer">Produk dan harga bersifat contoh</p>
+      <p class="footer-copy">&copy; 2026 Artistica Jewelry · Prototipe Riset Desain Berkelanjutan</p>
+    </div>
+  </footer>
+
+  <!-- Panel Peneliti (Collapsible Accordion, Default Hidden untuk Peserta) -->
+  <aside class="panel-peneliti-wrapper" style="display: none;">
+    <details id="panel-peneliti" class="panel-peneliti">
+      <summary class="panel-peneliti-summary">
+        <span class="summary-title">⚙ Panel Peneliti (Data &amp; Log Pengujian)</span>
+        <span class="summary-badge" id="badge-total-log">0 log</span>
+      </summary>
+      
+      <div class="panel-peneliti-body">
+        <div class="peneliti-info-bar">
+          <div class="peneliti-stat">
+            <span>Kode Peserta:</span> <strong id="info-kode-peserta">-</strong>
+          </div>
+          <div class="peneliti-stat">
+            <span>Kondisi Aktif:</span> <strong id="info-kondisi-aktif">-</strong>
+          </div>
+          <div class="peneliti-stat">
+            <span>Waktu Berjalan:</span> <strong id="info-waktu-ms">0 ms</strong>
+          </div>
+        </div>
+
+        <div class="peneliti-aksi-bar">
+          <button type="button" id="tombol-unduh" class="tombol-utama tombol-kecil">Unduh CSV</button>
+          <button type="button" id="tombol-hapus" class="tombol-bahaya tombol-kecil">Hapus Log</button>
+        </div>
+
+        <div class="tabel-log-scroll">
+          <table class="tabel-log">
+            <thead>
+              <tr>
+                <th>Waktu (WIB)</th>
+                <th>Peserta</th>
+                <th>Kondisi</th>
+                <th>Kejadian</th>
+                <th>Detail</th>
+                <th>ms</th>
+              </tr>
+            </thead>
+            <tbody id="isi-log">
+              <!-- Baris log tercatat -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+  </aside>
+
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

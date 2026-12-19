@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glasswaste Value? · Artistica Jewelry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .waste-hero {
+      background: linear-gradient(rgba(30,40,35,0.45), rgba(30,40,35,0.72)), url('https://i.pinimg.com/736x/64/0a/4a/640a4a711e07518ff814ec2194716df0.jpg?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+      color: #FFF;
+      padding: 120px 24px 100px;
+      text-align: center;
+    }
+    .waste-hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(32px, 5vw, 46px);
+      line-height: 1.2;
+      color: #FFF;
+      margin: 0 0 16px;
+    }
+    .waste-hero p {
+      font-family: var(--font-subheading);
+      font-size: clamp(20px, 2.5vw, 24px);
+      font-style: italic;
+      color: #E8DDCD;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin: 64px 0;
+    }
+    @media (max-width: 900px) {
+      .pillars-grid { grid-template-columns: 1fr; }
+    }
+    .pillar-card {
+      background: #FFF;
+      border: 1px solid var(--color-card-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-subtle);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .pillar-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 32px rgba(52, 75, 63, 0.12);
+    }
+    .pillar-photo {
+      height: 240px;
+      overflow: hidden;
+      background: #E8DDCD;
+    }
+    .pillar-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .pillar-card:hover .pillar-photo img {
+      transform: scale(1.05);
+    }
+    .pillar-body {
+      padding: 32px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .pillar-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-brown);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 6px;
+    }
+    .pillar-title {
+      font-family: var(--font-heading);
+      font-size: 23px;
+      color: var(--color-forest);
+      margin: 0 0 14px;
+      line-height: 1.3;
+    }
+    .pillar-desc {
+      font-size: 14.5px;
+      color: #555;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .callout-box {
+      background: #FAF8F4;
+      border-left: 4px solid var(--color-forest);
+      padding: 48px 36px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 64px 0;
+      text-align: center;
+      border: 1px solid var(--color-card-border);
+      border-left: 4px solid var(--color-forest);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar-utama">
+    <div class="nav-isi">
+      <a href="index.html" class="brand-logo" data-nav="Home">
+        <span class="brand-nama">Artistica Jewelry</span>
+        <span class="brand-tagline">Sustainable Handcrafted Glass</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links-desktop">
+        <a href="index.html" class="nav-link" data-nav="Home">Home</a>
+        <a href="how-its-made.html" class="nav-link" data-nav="How It's Made">How It's Made</a>
+        <a href="glasswaste-value.html" class="nav-link aktif" data-nav="Glasswaste Value?">Glasswaste Value?</a>
+        <a href="collection.html" class="nav-link" data-nav="Collection">Collection</a>
+        <a href="the-glass-collection.html" class="nav-link" data-nav="The Glass Collection">The Glass Collection</a>
+        <a href="wholesale.html" class="nav-link" data-nav="Wholesales">Wholesales</a>
+        <a href="jewelry-class.html" class="nav-link" data-nav="Jewelry Class">Jewelry Class</a>
+        <a href="reviews.html" class="nav-link" data-nav="Review">Review</a>
+        <a href="our-story.html" class="nav-link" data-nav="Our Story">Our Story</a>
+      </nav>
+
+      <div class="nav-aksi-kanan">
+        <div class="nav-favorit-counter" title="Jumlah Favorit" aria-label="Jumlah Produk Favorit">
+          <span class="icon-favorit">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0 7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </span>
+          <span class="jumlah-favorit" id="badge-jumlah-favorit">0</span>
+        </div>
+        <button type="button" class="btn-hamburger" id="btn-hamburger" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="nav-drawer-mobile">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <div id="nav-drawer-mobile" class="nav-drawer-mobile" aria-hidden="true">
+      <nav class="nav-links-mobile">
+        <a href="index.html" class="nav-link-mobile" data-nav="Home">Home</a>
+        <a href="how-its-made.html" class="nav-link-mobile" data-nav="How It's Made">How It's Made</a>
+        <a href="glasswaste-value.html" class="nav-link-mobile aktif" data-nav="Glasswaste Value?">Glasswaste Value?</a>
+        <a href="collection.html" class="nav-link-mobile" data-nav="Collection">Collection</a>
+        <a href="the-glass-collection.html" class="nav-link-mobile" data-nav="The Glass Collection">The Glass Collection</a>
+        <a href="wholesale.html" class="nav-link-mobile" data-nav="Wholesales">Wholesales</a>
+        <a href="jewelry-class.html" class="nav-link-mobile" data-nav="Jewelry Class">Jewelry Class</a>
+        <a href="reviews.html" class="nav-link-mobile" data-nav="Review">Review</a>
+        <a href="our-story.html" class="nav-link-mobile" data-nav="Our Story">Our Story</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="waste-hero">
+      <div class="kontainer">
+        
+
+      <div class="kontainer">
+        <span style="font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: #A8B5A0; display: block; margin-bottom: 12px;">THE VALUE BEHIND RECYCLED GLASS</span>
+
+        <h1>More Than Recycled Glass</h1>
+        <p>"Discover the environmental, creative, and aesthetic value behind a material given a new purpose through thoughtful design and craftsmanship."</p>
+      </div>
+    </section>
+
+    <!-- KONTEN: BEAUTY WITH A PURPOSE -->
+    <section style="padding: 88px 0; background: var(--color-white);">
+      <div class="kontainer">
+        <div style="max-width: 820px; margin: 0 auto; text-align: center;">
+          <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--color-brown);">BEAUTY WITH A PURPOSE</span>
+          <h2 style="font-family: var(--font-heading); font-size: clamp(28px, 4vw, 38px); color: var(--color-forest); margin: 8px 0 16px;">Tiga Nilai di Balik Kaca Daur Ulang</h2>
+         
+          </p>
+        </div>
+
+        <!-- 3 PILAR NILAI -->
+        <div class="pillars-grid">
+          <!-- PILAR 01: ENVIRONMENTAL VALUE -->
+          <div class="pillar-card">
+            <div class="pillar-photo">
+              <img src="https://i.pinimg.com/1200x/ee/1e/23/ee1e239f6d6e45f4016654c62d8d9075.jpg?auto=format&fit=crop&w=600&q=80" alt="Environmental Value">
+            </div>
+            <div class="pillar-body">
+              <span class="pillar-num">01. NILAI LINGKUNGAN</span>
+              <h3 class="pillar-title">
+
+Memberi Kehidupan Kedua pada Kaca</h3>
+              <p class="pillar-desc">
+                Melalui pemanfaatan kembali pecahan botol kaca, material yang sebelumnya dianggap sebagai limbah diolah menjadi bagian dari perhiasan. Pilihan ini membantu mengurangi limbah kaca yang berakhir sebagai sampah sekaligus memberikan fungsi dan nilai baru pada material tersebut.
+              </p>
+            </div>
+          </div>
+
+          <!-- PILAR 02: CREATIVE & ECONOMIC VALUE -->
+          <div class="pillar-card">
+            <div class="pillar-photo">
+              <img src="https://i.pinimg.com/1200x/3f/b0/c1/3fb0c10370ed657ed4f2486ec3dce273.jpg?auto=format&fit=crop&w=600&q=80" alt="Creative and Economic Value">
+            </div>
+            <div class="pillar-body">
+              <span class="pillar-num">02. NILAI KREATIVITAS & EKONOMI</span>
+              <h3 class="pillar-title">Dari Limbah Menjadi Karya Bernilai</h3>
+              <p class="pillar-desc">
+               Melalui teknik pemotongan, pembentukan faset, dan keterampilan tangan para perajin, kaca daur ulang diolah menjadi elemen perhiasan yang bernilai estetika. Proses ini memberikan nilai tambah pada material sekaligus mendukung pengembangan keterampilan perajin lokal.
+              </p>
+            </div>
+          </div>
+
+          <!-- PILAR 03: PERSONAL & AESTHETIC VALUE -->
+          <div class="pillar-card">
+            <div class="pillar-photo">
+              <img src="https://i.pinimg.com/736x/ac/81/bb/ac81bbf135c8f81b7b4a64b99f839fed.jpg?auto=format&fit=crop&w=600&q=80" alt="Personal and Aesthetic Value">
+            </div>
+            <div class="pillar-body">
+              <span class="pillar-num">03. NILAI PERSONAL & ESTETIKA</span>
+              <h3 class="pillar-title">
+
+Setiap Karya Memiliki Cerita</h3>
+              <p class="pillar-desc">
+                Setiap pecahan kaca memiliki karakter warna, tekstur, dan pantulan cahaya tersendiri. Perbedaan tersebut menghadirkan keunikan pada setiap perhiasan. Saat mengenakannya, Anda tidak hanya memilih aksesori, tetapi juga membawa cerita tentang keindahan material yang memperoleh kehidupan kedua.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CALLOUT AJAKAN -->
+        <div class="callout-box">
+          <h3 style="font-family: var(--font-heading); font-size: 28px; color: var(--color-forest); margin: 0 0 12px;">Kenakan Keindahan yang Memiliki Cerita</h3>
+          <p style="font-family: var(--font-subheading); font-size: 22px; font-style: italic; color: #555; max-width: 680px; margin: 0 auto 24px;">
+            "Bukan sekadar perhiasan, tetapi karya dengan cerita di balik setiap detailnya."
+          </p>
+          <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+            <a href="the-glass-collection.html" class="tombol-utama" style="padding: 16px 40px;" data-nav="The Glass Collection">JELAJAHI KOLEKSI KACA &rarr;</a>
+            <a href="how-its-made.html" class="tombol-sekunder" style="padding: 16px 36px;" data-nav="How It's Made">PELAJARI PROSES PEMBUATANNYA &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Resmi -->
+  <footer class="footer-utama" style="background: #25382E; color: #FFF; padding: 64px 0 32px; border-top: 1px solid rgba(255,255,255,0.1);">
+    <div class="kontainer">
+      <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 48px;">
+        <div>
+          <h3 style="font-family: var(--font-heading); font-size: 26px; color: #FFF; margin: 0 0 12px;">Artistica Jewelry</h3>
+          <p style="font-size: 14px; color: #A8B5A0; max-width: 360px; line-height: 1.7; margin-bottom: 20px;">
+            Studio perhiasan tangan berkelanjutan berbasis di Surabaya, Indonesia. Mengolah material kaca daur ulang menjadi perhiasan bermakna tinggi sejak 2003.
+          </p>
+          <div style="font-size: 13.5px; color: #E8DDCD; line-height: 2;">
+            <div>Instagram: @artisticajewelry | TikTok: @artisticajewelry</div>
+            <div>Email: order@artisticaindo.com | WhatsApp: +62 817 0355 3530</div>
+          </div>
+        </div>
+        <div>
+          <h4 style="font-family: var(--font-heading); font-size: 18px; color: #FFF; margin: 0 0 16px;">Navigasi</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; font-size: 13.5px; line-height: 2.2; color: #A8B5A0;">
+            <li><a href="index.html" style="color: inherit;">Home</a></li>
+            <li><a href="how-its-made.html" style="color: inherit;">How It's Made</a></li>
+            <li><a href="glasswaste-value.html" style="color: inherit;">Glasswaste Value?</a></li>
+            <li><a href="collection.html" style="color: inherit;">Collection</a></li>
+            <li><a href="the-glass-collection.html" style="color: inherit;">The Glass Collection</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="font-family: var(--font-heading); font-size: 18px; color: #FFF; margin: 0 0 16px;">Layanan & Info</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; font-size: 13.5px; line-height: 2.2; color: #A8B5A0;">
+            <li><a href="custom-design.html" style="color: inherit;">Custom Design</a></li>
+            <li><a href="wholesale.html" style="color: inherit;">Wholesales B2B</a></li>
+            <li><a href="jewelry-class.html" style="color: inherit;">Jewelry Class Surabaya</a></li>
+            <li><a href="reviews.html" style="color: inherit;">Review Pelanggan</a></li>
+            <li><a href="our-story.html" style="color: inherit;">Our Story</a></li>
+          </ul>
+        </div>
+      </div>
+      <div style="border-top: 1px solid rgba(255,255,255,0.12); padding-top: 24px; text-align: center; font-size: 12px; color: #8F9D95;">
+        &copy; 2026 Artistica Jewelry · Prototipe Riset Desain Berkelanjutan
+      </div>
+    </div>
+  </footer>
+
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

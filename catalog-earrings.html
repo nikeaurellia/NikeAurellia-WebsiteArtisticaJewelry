@@ -1,0 +1,119 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Katalog Earrings (Anting) · Artistica Jewelry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar-utama">
+    <div class="nav-isi">
+      <a href="index.html" class="brand-logo" data-nav="Home">
+        <span class="brand-nama">Artistica Jewelry</span>
+        <span class="brand-tagline">Sustainable Handcrafted Glass</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links-desktop">
+        <a href="index.html" class="nav-link" data-nav="Home">Home</a>
+        <a href="how-its-made.html" class="nav-link nav-khusus-b" data-nav="How It's Made">How It's Made</a>
+        <a href="glasswaste-value.html" class="nav-link nav-khusus-b" data-nav="Glasswaste Value?">Glasswaste Value?</a>
+        <a href="collection.html" class="nav-link aktif" data-nav="Collection">Collection</a>
+        <a href="the-glass-collection.html" class="nav-link" data-nav="The Glass Collection">The Glass Collection</a>
+        <a href="wholesale.html" class="nav-link" data-nav="Wholesales">Wholesales</a>
+        <a href="jewelry-class.html" class="nav-link" data-nav="Jewelry Class">Jewelry Class</a>
+        <a href="reviews.html" class="nav-link" data-nav="Review">Review</a>
+        <a href="our-story.html" class="nav-link" data-nav="Our Story">Our Story</a>
+      </nav>
+
+      <div class="nav-aksi-kanan">
+        <div class="nav-favorit-counter" title="Jumlah Favorit" aria-label="Jumlah Produk Favorit">
+          <span class="icon-favorit">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </span>
+          <span class="jumlah-favorit" id="badge-jumlah-favorit">0</span>
+        </div>
+        <button type="button" class="btn-hamburger" id="btn-hamburger" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="nav-drawer-mobile">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="halaman-mandiri section-katalog">
+    <div class="kontainer">
+      <div style="margin-bottom: 24px;">
+        <a href="collection.html" style="font-size: 13px; font-weight: 600; color: var(--color-forest); text-decoration: none;">&larr; Kembali ke Seluruh Koleksi</a>
+      </div>
+
+      <div class="section-header">
+        <span class="section-eyebrow">Kategori Anting</span>
+        <h1 class="section-title">Katalog Earrings</h1>
+        <p class="section-subtitle">Pilihan anting gantung kaca laut ringan dan stud emas klasik delima merah.</p>
+      </div>
+
+      <div id="grid-earrings" class="grid-produk"></div>
+    </div>
+  </main>
+
+  <footer class="footer-utama" style="background: #25382E; color: #FFF; padding: 48px 0 24px; text-align: center; font-size: 12px; color: #8F9D95;">
+    &copy; 2026 Artistica Jewelry · Prototipe Riset Desain Berkelanjutan
+  </footer>
+
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+  <script>
+    (function() {
+      catat('kategori_buka', 'anting (katalog)');
+      const grid = document.getElementById('grid-earrings');
+      if (grid && typeof products !== 'undefined') {
+        const prods = products.filter(p => p.kategori === 'anting');
+        grid.innerHTML = '';
+        prods.forEach(prod => {
+          const isFav = setFavorit.has(prod.id);
+          const card = document.createElement('article');
+          card.className = 'kartu-produk';
+          card.innerHTML = `
+            <div class="produk-gambar-wrap placeholder-art-anting">
+              ${prod.isGlassCollection ? '<span class="badge-label-produk">Recycled Glass</span>' : ''}
+              <button type="button" class="btn-kartu-favorit ${isFav ? 'aktif' : ''}" data-id="${prod.id}" title="Favorit">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+              </button>
+              <img src="${prod.foto}" alt="${prod.nama}" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;">
+            </div>
+            <div class="produk-info">
+              <span class="produk-material-tag">${prod.tipeMaterial}</span>
+              <h3 class="produk-nama">${prod.nama}</h3>
+              <p class="produk-harga">Rp ${Number(prod.harga).toLocaleString('id-ID')}</p>
+              <p class="produk-deskripsi-singkat">${prod.deskripsiSingkat}</p>
+              <a href="product-detail.html?id=${prod.id}" class="produk-btn-detail" style="text-align: center; text-decoration: none; display: block;">Lihat Detail &rarr;</a>
+            </div>
+          `;
+          const btnFav = card.querySelector('.btn-kartu-favorit');
+          btnFav.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (setFavorit.has(prod.id)) {
+              setFavorit.delete(prod.id);
+              catat('favorit_mati', `${prod.kategori} | ${prod.nama}`);
+            } else {
+              setFavorit.add(prod.id);
+              catat('favorit_nyala', `${prod.kategori} | ${prod.nama}`);
+            }
+            simpanFavorit();
+            perbaruiBadgeFavorit();
+            btnFav.classList.toggle('aktif', setFavorit.has(prod.id));
+          });
+          grid.appendChild(card);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

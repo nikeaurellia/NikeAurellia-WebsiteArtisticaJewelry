@@ -1,0 +1,408 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detail Produk · Artistica Jewelry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .detail-container {
+      max-width: 1140px;
+      margin: 40px auto 80px;
+      padding: 0 24px;
+    }
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 56px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .detail-grid { grid-template-columns: 1fr; gap: 36px; }
+    }
+
+    /* Galeri Multi-Sudut */
+    .gallery-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .main-photo-frame {
+      width: 100%;
+      height: 480px;
+      background: #EFEAE0;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--color-card-border);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .main-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .thumbnails-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .thumb-btn {
+      height: 90px;
+      background: #FAF8F5;
+      border: 2px solid var(--color-card-border);
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.2s;
+    }
+    .thumb-btn.aktif {
+      border-color: var(--color-forest);
+      box-shadow: 0 2px 8px rgba(52, 75, 63, 0.2);
+    }
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Info Kolom Kanan */
+    .detail-info-col {
+      display: flex;
+      flex-direction: column;
+    }
+    .detail-cat-badge {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--color-brown);
+      margin-bottom: 6px;
+    }
+    .detail-title {
+      font-family: var(--font-heading);
+      font-size: 36px;
+      color: var(--color-forest);
+      margin: 0 0 12px;
+      line-height: 1.2;
+    }
+    .detail-price {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--color-forest);
+      margin-bottom: 20px;
+    }
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0;
+      font-size: 13.5px;
+    }
+    .spec-table tr {
+      border-bottom: 1px solid #EAE5DC;
+    }
+    .spec-table td {
+      padding: 10px 0;
+    }
+    .spec-table td:first-child {
+      color: #777;
+      width: 38%;
+      font-weight: 600;
+    }
+    .spec-table td:last-child {
+      color: var(--color-dark);
+      font-weight: 500;
+    }
+
+    .selector-group {
+      margin-bottom: 20px;
+    }
+    .selector-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--color-forest);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .swatch-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-swatch-size {
+      padding: 8px 16px;
+      border: 1px solid var(--color-card-border);
+      border-radius: 6px;
+      background: #FAF8F5;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-swatch-size.aktif {
+      background: var(--color-forest);
+      color: #FFF;
+      border-color: var(--color-forest);
+    }
+
+    .btn-swatch-color {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border: 1px solid var(--color-card-border);
+      border-radius: 99px;
+      background: #FAF8F5;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-swatch-color.aktif {
+      border-color: var(--color-forest);
+      background: #EAE5DC;
+    }
+    .color-circle {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar-utama">
+    <div class="nav-isi">
+      <a href="index.html" class="brand-logo" data-nav="Home">
+        <span class="brand-nama">Artistica Jewelry</span>
+        <span class="brand-tagline">Sustainable Handcrafted Glass</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links-desktop">
+        <a href="index.html" class="nav-link" data-nav="Home">Home</a>
+        <a href="how-its-made.html" class="nav-link nav-khusus-b" data-nav="How It's Made">How It's Made</a>
+        <a href="glasswaste-value.html" class="nav-link nav-khusus-b" data-nav="Glasswaste Value?">Glasswaste Value?</a>
+        <a href="collection.html" class="nav-link aktif" data-nav="Collection">Collection</a>
+        <a href="the-glass-collection.html" class="nav-link" data-nav="The Glass Collection">The Glass Collection</a>
+        <a href="wholesale.html" class="nav-link" data-nav="Wholesales">Wholesales</a>
+        <a href="jewelry-class.html" class="nav-link" data-nav="Jewelry Class">Jewelry Class</a>
+        <a href="reviews.html" class="nav-link" data-nav="Review">Review</a>
+        <a href="our-story.html" class="nav-link" data-nav="Our Story">Our Story</a>
+      </nav>
+
+      <div class="nav-aksi-kanan">
+        <div class="nav-favorit-counter" title="Jumlah Favorit" aria-label="Jumlah Produk Favorit">
+          <span class="icon-favorit">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </span>
+          <span class="jumlah-favorit" id="badge-jumlah-favorit">0</span>
+        </div>
+        <button type="button" class="btn-hamburger" id="btn-hamburger" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="nav-drawer-mobile">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="detail-container">
+    <div style="margin-bottom: 24px;">
+      <a href="collection.html" style="font-size: 13px; font-weight: 600; color: var(--color-forest); text-decoration: none;">&larr; Kembali ke Koleksi</a>
+    </div>
+
+    <div class="detail-grid">
+      <!-- KOLOM KIRI: MULTI-ANGLE GALLERY -->
+      <div class="gallery-wrap">
+        <div class="main-photo-frame" id="main-photo-frame">
+          <img id="main-photo-img" src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80" alt="Produk View Utama">
+        </div>
+        <div class="thumbnails-row" id="thumbnails-row">
+          <!-- Diisi otomatis oleh JavaScript -->
+        </div>
+      </div>
+
+      <!-- KOLOM KANAN: SPESIFIKASI & INTERAKSI -->
+      <div class="detail-info-col">
+        <span class="detail-cat-badge" id="p-cat-badge">Koleksi Perhiasan</span>
+        <h1 class="detail-title" id="p-title">Nama Produk</h1>
+        <div class="detail-price" id="p-price">Rp 0</div>
+        
+        <p style="font-size: 14.5px; color: #555; line-height: 1.8; margin-bottom: 24px;" id="p-desc">
+          Deskripsi produk memuat narasi inspirasi karya dan craftsmanship.
+        </p>
+
+        <!-- PILIHAN WARNA SWATCH -->
+        <div class="selector-group" id="group-warna">
+          <span class="selector-label">Pilihan Warna Kaca / Permata:</span>
+          <div class="swatch-row" id="swatch-colors"></div>
+        </div>
+
+        <!-- PILIHAN UKURAN -->
+        <div class="selector-group" id="group-ukuran">
+          <span class="selector-label">Pilihan Ukuran:</span>
+          <div class="swatch-row" id="swatch-sizes"></div>
+        </div>
+
+        <!-- SPESIFIKASI TABEL -->
+        <table class="spec-table">
+          <tbody>
+            <tr>
+              <td>Tipe Material</td>
+              <td id="p-material">-</td>
+            </tr>
+            <tr>
+              <td>Karakter Kaca</td>
+              <td id="p-glass-char">-</td>
+            </tr>
+            <tr>
+              <td>Dimensi &amp; Bobot</td>
+              <td id="p-dimensions">-</td>
+            </tr>
+            <tr>
+              <td>Rekomendasi Styling</td>
+              <td id="p-styling">-</td>
+            </tr>
+            <tr>
+              <td>Petunjuk Perawatan</td>
+              <td id="p-care">-</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- AKSI UTAMA: FAVORIT & SELESAI TUGAS -->
+        <div style="display: flex; gap: 14px; margin-top: 24px; flex-wrap: wrap;">
+          <button type="button" id="btn-toggle-fav" class="tombol-utama" style="flex: 1; padding: 14px 20px;">
+            <span id="label-fav-text">&hearts; Tambah ke Favorit</span>
+          </button>
+          <a href="collection.html#evaluasi" class="tombol-sekunder" style="padding: 14px 24px; text-decoration: none; text-align: center;">Selesaikan Tugas Riset &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer-utama" style="background: #25382E; color: #FFF; padding: 48px 0 24px; text-align: center; font-size: 12px; color: #8F9D95;">
+    &copy; 2026 Artistica Jewelry · Prototipe Riset Desain Berkelanjutan
+  </footer>
+
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+  <script>
+    (function() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const prodId = urlParams.get('id') || 'cincin-tirta';
+      const prod = (typeof getProductById === 'function') ? getProductById(prodId) : null;
+      let openTime = Date.now();
+
+      if (!prod) return;
+
+      // Catat produk buka
+      catat('produk_buka', `${prod.kategori} | ${prod.nama}`);
+
+      // Pasang Info
+      document.title = `${prod.nama} · Artistica Jewelry`;
+      document.getElementById('p-cat-badge').textContent = `Koleksi ${prod.kategoriLabel}`;
+      document.getElementById('p-title').textContent = prod.nama;
+      document.getElementById('p-price').textContent = `Rp ${Number(prod.harga).toLocaleString('id-ID')}`;
+      document.getElementById('p-desc').textContent = prod.deskripsiLengkap || prod.deskripsiSingkat;
+      document.getElementById('p-material').textContent = prod.tipeMaterial;
+      document.getElementById('p-glass-char').textContent = prod.karakteristikKaca;
+      document.getElementById('p-dimensions').textContent = prod.dimensi;
+      document.getElementById('p-styling').textContent = prod.rekomendasiStyling;
+      document.getElementById('p-care').textContent = prod.perawatan;
+
+      // Galeri Foto Dinamis
+      const mainImg = document.getElementById('main-photo-img');
+      const thumbRow = document.getElementById('thumbnails-row');
+      mainImg.src = prod.foto;
+      const galleryPhotos = (prod.galeriGambar && prod.galeriGambar.length)
+        ? prod.galeriGambar.map(g => g.url || prod.foto)
+        : [prod.foto];
+
+      thumbRow.innerHTML = '';
+      galleryPhotos.forEach((src, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `thumb-btn ${idx === 0 ? 'aktif' : ''}`;
+        btn.innerHTML = `<img src="${src}" alt="Sudut ${idx+1}">`;
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.thumb-btn').forEach(b => b.classList.remove('aktif'));
+          btn.classList.add('aktif');
+          mainImg.src = src;
+        });
+        thumbRow.appendChild(btn);
+      });
+
+      // Swatches Warna
+      const colorBox = document.getElementById('swatch-colors');
+      colorBox.innerHTML = '';
+      (prod.warnaTersedia || []).forEach((c, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `btn-swatch-color ${idx === 0 ? 'aktif' : ''}`;
+        b.innerHTML = `<span class="color-circle" style="background: ${c.hex}"></span> ${c.nama}`;
+        b.addEventListener('click', () => {
+          document.querySelectorAll('.btn-swatch-color').forEach(el => el.classList.remove('aktif'));
+          b.classList.add('aktif');
+          catat('pilih_warna', `${prod.nama} | ${c.nama}`);
+        });
+        colorBox.appendChild(b);
+      });
+
+      // Swatches Ukuran
+      const sizeBox = document.getElementById('swatch-sizes');
+      sizeBox.innerHTML = '';
+      (prod.ukuranTersedia || []).forEach((s, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `btn-swatch-size ${idx === 0 ? 'aktif' : ''}`;
+        b.textContent = s;
+        b.addEventListener('click', () => {
+          document.querySelectorAll('.btn-swatch-size').forEach(el => el.classList.remove('aktif'));
+          b.classList.add('aktif');
+          catat('pilih_ukuran', `${prod.nama} | ${s}`);
+        });
+        sizeBox.appendChild(b);
+      });
+
+      // Tombol Favorit
+      const btnFav = document.getElementById('btn-toggle-fav');
+      const labelFav = document.getElementById('label-fav-text');
+      function updateFavUI() {
+        const isFav = setFavorit.has(prod.id);
+        btnFav.classList.toggle('aktif', isFav);
+        labelFav.innerHTML = isFav ? '&hearts; Tersimpan di Favorit' : '&hearts; Tambah ke Favorit';
+      }
+      updateFavUI();
+
+      btnFav.addEventListener('click', () => {
+        if (setFavorit.has(prod.id)) {
+          setFavorit.delete(prod.id);
+          catat('favorit_mati', `${prod.kategori} | ${prod.nama}`);
+        } else {
+          setFavorit.add(prod.id);
+          catat('favorit_nyala', `${prod.kategori} | ${prod.nama}`);
+        }
+        simpanFavorit();
+        perbaruiBadgeFavorit();
+        updateFavUI();
+      });
+
+      // Durasi Buka Produk saat Tinggalkan Halaman
+      window.addEventListener('beforeunload', () => {
+        const durasi = Math.max(0, Date.now() - openTime);
+        catat('produk_tutup', `${prod.kategori} | ${prod.nama} | durasi_ms=${durasi}`);
+      });
+    })();
+  </script>
+</body>
+</html>

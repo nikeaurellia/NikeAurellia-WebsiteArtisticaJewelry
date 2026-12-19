@@ -1,0 +1,129 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wholesale &amp; Partnership B2B · Artistica Jewelry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .subpage-card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin: 48px 0;
+    }
+    @media (max-width: 768px) {
+      .subpage-card-grid { grid-template-columns: 1fr; }
+    }
+    .subpage-box {
+      background: #FFF;
+      border: 1px solid var(--color-card-border);
+      border-radius: var(--radius-md);
+      padding: 36px 32px;
+      box-shadow: var(--shadow-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .subpage-box h2 {
+      font-family: var(--font-heading);
+      font-size: 24px;
+      color: var(--color-forest);
+      margin: 0 0 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar-utama">
+    <div class="nav-isi">
+      <a href="index.html" class="brand-logo" data-nav="Home">
+        <span class="brand-nama">Artistica Jewelry</span>
+        <span class="brand-tagline">Sustainable Handcrafted Glass</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links-desktop">
+        <a href="index.html" class="nav-link" data-nav="Home">Home</a>
+        <a href="how-its-made.html" class="nav-link nav-khusus-b" data-nav="How It's Made">How It's Made</a>
+        <a href="glasswaste-value.html" class="nav-link nav-khusus-b" data-nav="Glasswaste Value?">Glasswaste Value?</a>
+        <a href="collection.html" class="nav-link" data-nav="Collection">Collection</a>
+        <a href="the-glass-collection.html" class="nav-link" data-nav="The Glass Collection">The Glass Collection</a>
+        <a href="wholesale.html" class="nav-link aktif" data-nav="Wholesales">Wholesales</a>
+        <a href="jewelry-class.html" class="nav-link" data-nav="Jewelry Class">Jewelry Class</a>
+        <a href="reviews.html" class="nav-link" data-nav="Review">Review</a>
+        <a href="our-story.html" class="nav-link" data-nav="Our Story">Our Story</a>
+      </nav>
+
+      <div class="nav-aksi-kanan">
+        <div class="nav-favorit-counter" title="Jumlah Favorit" aria-label="Jumlah Produk Favorit">
+          <span class="icon-favorit">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </span>
+          <span class="jumlah-favorit" id="badge-jumlah-favorit">0</span>
+        </div>
+        <button type="button" class="btn-hamburger" id="btn-hamburger" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="nav-drawer-mobile">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="halaman-mandiri section-tambahan">
+    <div class="kontainer">
+      <div class="section-header">
+        <span class="section-eyebrow">B2B &amp; International Partnership</span>
+        <h1 class="section-title">Wholesale &amp; Export</h1>
+        <p class="section-subtitle">Kemitraan pengadaan perhiasan tangan berkelanjutan bersertifikat untuk butik kurasi, ritel etis, dan mitra perhotelan global.</p>
+      </div>
+
+      <div class="subpage-card-grid">
+        <div class="subpage-box">
+          <div>
+            <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--color-brown);">Panduan Pemesanan B2B</span>
+            <h2>How to Order Wholesale</h2>
+            <p style="font-size: 14.5px; color: #555; line-height: 1.7; margin-bottom: 24px;">
+              Pelajari 7 tahapan resmi pemesanan grosir: mulai dari inquiry cepat, proforma invoice, persetujuan sampel, kontrol kualitas 5 tahap, hingga pengiriman ekspres ke seluruh dunia.
+            </p>
+          </div>
+          <a href="wholesale-how-to-order.html" class="tombol-utama" style="text-align: center;" data-nav="Wholesale How to Order">Buka Panduan How to Order &rarr;</a>
+        </div>
+
+        <div class="subpage-box">
+          <div>
+            <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--color-brown);">Legalitas &amp; Sertifikasi</span>
+            <h2>Certified &amp; Warranty</h2>
+            <p style="font-size: 14.5px; color: #555; line-height: 1.7; margin-bottom: 24px;">
+              Informasi keabsahan Sertifikasi Halal BPJPH No. ID35110052115340426, jaminan kadar perak sterling 925, standar legalitas ekspor, dan garansi pengerjaan studio.
+            </p>
+          </div>
+          <a href="wholesale-certified.html" class="tombol-sekunder" style="text-align: center;" data-nav="Wholesale Certified">Lihat Sertifikasi &amp; Garansi &rarr;</a>
+        </div>
+      </div>
+
+      <!-- FAQ Singkat Wholesale -->
+      <div style="background: #FFF; border: 1px solid var(--color-card-border); border-radius: var(--radius-md); padding: 40px; margin-top: 32px;">
+        <h3 style="font-family: var(--font-heading); font-size: 24px; color: var(--color-forest); margin: 0 0 16px;">Ketentuan Kemitraan Singkat</h3>
+        <ul style="font-size: 14px; color: #555; line-height: 2; margin: 0; padding-left: 20px;">
+          <li>Minimum Order Quantity (MOQ): 20 pcs per desain untuk pesanan katalog, 50 pcs untuk OEM custom.</li>
+          <li>Kapasitas Produksi Studio: 1.500 – 2.000 buah perhiasan per bulan di workshop Surabaya.</li>
+          <li>Layanan Pelabelan Pribadi (*Private Label / OEM*): Tersedia dengan cap hallmark dan boks kustom.</li>
+          <li>Dukungan Dokumen Ekspor: Certificate of Origin (COO), Invoice & Packing List lengkap.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer-utama" style="background: #25382E; color: #FFF; padding: 48px 0 24px; text-align: center; font-size: 12px; color: #8F9D95;">
+    &copy; 2026 Artistica Jewelry · Prototipe Riset Desain Berkelanjutan · Kontak B2B: order@artisticaindo.com
+  </footer>
+
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

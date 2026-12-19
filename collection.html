@@ -1,0 +1,394 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Koleksi Lengkap · Artistica Jewelry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Panel expand The Glass Collection di dalam halaman Collection */
+    .glass-expand {
+      margin-top: 48px;
+      background: #FFF;
+      border: 1px solid var(--color-card-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-subtle);
+      overflow: hidden;
+      scroll-margin-top: 96px;
+    }
+    .glass-expand[open] { border-color: var(--color-sage); box-shadow: var(--shadow-medium); }
+    .glass-expand > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .glass-expand > summary::-webkit-details-marker { display: none; }
+    .glass-expand-eyebrow {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--color-brown);
+      margin-bottom: 6px;
+    }
+    .glass-expand-title {
+      font-family: var(--font-heading);
+      font-size: 28px;
+      color: var(--color-forest);
+      margin: 0 0 6px;
+    }
+    .glass-expand-sub { font-size: 14.5px; color: #666; margin: 0; line-height: 1.6; }
+    .glass-expand-arrow {
+      flex: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--color-card-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-forest);
+      transition: transform 0.3s ease;
+    }
+    .glass-expand[open] .glass-expand-arrow { transform: rotate(180deg); }
+    .glass-expand-body { border-top: 1px solid var(--color-card-border); padding: 32px; }
+    @media (max-width: 700px) {
+      .glass-expand > summary { padding: 22px 20px; }
+      .glass-expand-body { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar-utama">
+    <div class="nav-isi">
+      <a href="index.html" class="brand-logo" data-nav="Home">
+        <span class="brand-nama">ARTISTICA</span>
+        <span class="brand-tagline">Sustainable Jewelry</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links-desktop">
+        <a href="index.html" class="nav-link" data-nav="Home">Home</a>
+        <a href="how-its-made.html" class="nav-link nav-khusus-b" data-nav="How It's Made">How It's Made</a>
+        <a href="glasswaste-value.html" class="nav-link nav-khusus-b" data-nav="Glasswaste Value?">Glasswaste Value?</a>
+        <a href="collection.html" class="nav-link aktif" data-nav="Collection">Collection</a>
+        <a href="the-glass-collection.html" class="nav-link" data-nav="The Glass Collection">The Glass Collection</a>
+        <a href="wholesale.html" class="nav-link" data-nav="Wholesales">Wholesales</a>
+        <a href="jewelry-class.html" class="nav-link" data-nav="Jewelry Class">Jewelry Class</a>
+        <a href="reviews.html" class="nav-link" data-nav="Review">Review</a>
+        <a href="our-story.html" class="nav-link" data-nav="Our Story">Our Story</a>
+      </nav>
+
+      <div class="nav-aksi-kanan">
+        <div class="nav-favorit-counter" title="Jumlah Favorit" aria-label="Jumlah Produk Favorit">
+          <span class="icon-favorit">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </span>
+          <span class="jumlah-favorit" id="badge-jumlah-favorit">0</span>
+        </div>
+        <button type="button" class="btn-hamburger" id="btn-hamburger" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="nav-drawer-mobile">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <div id="nav-drawer-mobile" class="nav-drawer-mobile" aria-hidden="true">
+      <nav class="nav-links-mobile">
+        <a href="index.html" class="nav-link-mobile" data-nav="Home">Home</a>
+        <a href="how-its-made.html" class="nav-link-mobile nav-khusus-b" data-nav="How It's Made">How It's Made</a>
+        <a href="glasswaste-value.html" class="nav-link-mobile nav-khusus-b" data-nav="Glasswaste Value?">Glasswaste Value?</a>
+        <a href="collection.html" class="nav-link-mobile aktif" data-nav="Collection">Collection</a>
+        <a href="the-glass-collection.html" class="nav-link-mobile" data-nav="The Glass Collection">The Glass Collection</a>
+        <a href="wholesale.html" class="nav-link-mobile" data-nav="Wholesales">Wholesales</a>
+        <a href="jewelry-class.html" class="nav-link-mobile" data-nav="Jewelry Class">Jewelry Class</a>
+        <a href="reviews.html" class="nav-link-mobile" data-nav="Review">Review</a>
+        <a href="our-story.html" class="nav-link-mobile" data-nav="Our Story">Our Story</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="halaman-mandiri section-katalog">
+    <div class="kontainer">
+      <div class="section-header">
+        <span class="section-eyebrow">Handcrafted Fine Jewelry</span>
+        <h1 class="section-title">Koleksi Perhiasan</h1>
+        <p class="section-subtitle">Pilih kategori atau langsung telusuri karya perhiasan tangan berkelanjutan kami.</p>
+      </div>
+
+      <!-- Kategori Tab Links dengan Foto Asli -->
+      <div class="kategori-nav" role="tablist" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;">
+        <a href="catalog-rings.html" class="kartu-kategori" style="text-decoration: none; padding: 0; overflow: hidden; display: flex; flex-direction: column;">
+          <div style="height: 120px; overflow: hidden; background: #E8DDCD;">
+            <img src="https://i.pinimg.com/1200x/50/64/a5/5064a5f5891db31fb02c0d3e50d3e88d.jpg?auto=format&fit=crop&w=400&q=80" alt="Kategori Rings" style="width: 100%; height: 100%; object-fit: cover;">
+          </div>
+          <div style="padding: 16px; text-align: center;">
+            <span class="kategori-nama" style="font-size: 16px; margin: 0;">Rings</span>
+            <span class="kategori-sub" style="font-size: 12px; color: var(--color-brown);">Koleksi Cincin &rarr;</span>
+          </div>
+        </a>
+        <a href="catalog-necklaces.html" class="kartu-kategori" style="text-decoration: none; padding: 0; overflow: hidden; display: flex; flex-direction: column;">
+          <div style="height: 120px; overflow: hidden; background: #E8DDCD;">
+            <img src="https://i.pinimg.com/1200x/48/3d/76/483d76cfd879cdefba51621e2646f7c6.jpg?auto=format&fit=crop&w=400&q=80" alt="Kategori Necklaces" style="width: 100%; height: 100%; object-fit: cover;">
+          </div>
+          <div style="padding: 16px; text-align: center;">
+            <span class="kategori-nama" style="font-size: 16px; margin: 0;">Necklaces</span>
+            <span class="kategori-sub" style="font-size: 12px; color: var(--color-brown);">Koleksi Kalung &rarr;</span>
+          </div>
+        </a>
+        <a href="catalog-bracelets.html" class="kartu-kategori" style="text-decoration: none; padding: 0; overflow: hidden; display: flex; flex-direction: column;">
+          <div style="height: 120px; overflow: hidden; background: #E8DDCD;">
+            <img src="https://i.pinimg.com/736x/fe/2b/3d/fe2b3dba32706845c166018f49f0e940.jpg?auto=format&fit=crop&w=400&q=80" alt="Kategori Bracelets" style="width: 100%; height: 100%; object-fit: cover;">
+          </div>
+          <div style="padding: 16px; text-align: center;">
+            <span class="kategori-nama" style="font-size: 16px; margin: 0;">Bracelets</span>
+            <span class="kategori-sub" style="font-size: 12px; color: var(--color-brown);">Koleksi Gelang &rarr;</span>
+          </div>
+        </a>
+        <a href="catalog-earrings.html" class="kartu-kategori" style="text-decoration: none; padding: 0; overflow: hidden; display: flex; flex-direction: column;">
+          <div style="height: 120px; overflow: hidden; background: #E8DDCD;">
+            <img src="https://i.pinimg.com/736x/c5/53/5f/c5535f356aa5ee269a6fa44feec7eb1d.jpg?auto=format&fit=crop&w=400&q=80" alt="Kategori Earrings" style="width: 100%; height: 100%; object-fit: cover;">
+          </div>
+          <div style="padding: 16px; text-align: center;">
+            <span class="kategori-nama" style="font-size: 16px; margin: 0;">Earrings</span>
+            <span class="kategori-sub" style="font-size: 12px; color: var(--color-brown);">Koleksi Anting &rarr;</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- THE GLASS COLLECTION (expand di dalam Collection) -->
+      <details class="glass-expand" id="glass-collection">
+        <summary>
+          <div>
+            <span class="glass-expand-eyebrow">100% Recycled Sea &amp; Bottle Glass</span>
+            <h2 class="glass-expand-title">The Glass Collection</h2>
+            <p class="glass-expand-sub">Koleksi perhiasan kaca daur ulang, memadukan perak 925 dengan faset limbah kaca laut dan botol.</p>
+          </div>
+          <span class="glass-expand-arrow" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+          </span>
+        </summary>
+        <div class="glass-expand-body">
+          <div style="display: flex; gap: 12px; justify-content: center; margin-bottom: 32px; flex-wrap: wrap;" id="glass-filter-bar">
+            <button type="button" class="tombol-utama btn-filter-glass aktif" data-filter="all" style="padding: 8px 20px; font-size: 13px;">Semua Kaca</button>
+            <button type="button" class="tombol-sekunder btn-filter-glass" data-filter="cincin" style="padding: 8px 20px; font-size: 13px;">Cincin Kaca</button>
+            <button type="button" class="tombol-sekunder btn-filter-glass" data-filter="kalung" style="padding: 8px 20px; font-size: 13px;">Kalung Kaca</button>
+            <button type="button" class="tombol-sekunder btn-filter-glass" data-filter="gelang" style="padding: 8px 20px; font-size: 13px;">Gelang Kaca</button>
+            <button type="button" class="tombol-sekunder btn-filter-glass" data-filter="anting" style="padding: 8px 20px; font-size: 13px;">Anting Kaca</button>
+          </div>
+          <div id="grid-glass-products" class="grid-produk"></div>
+        </div>
+      </details>
+
+      <!-- Grid Seluruh Produk -->
+      <div style="margin-top: 56px;">
+        <h2 style="font-family: var(--font-heading); font-size: 26px; color: var(--color-forest); margin-bottom: 24px;">Seluruh Katalog Perhiasan</h2>
+        <div id="grid-all-collection" class="grid-produk"></div>
+      </div>
+
+      <!-- EVALUASI RISET (SELESAI MENJELAJAH) -->
+      <div id="evaluasi" style="background: #FAF8F5; border: 1px solid var(--color-card-border); border-radius: var(--radius-md); padding: 48px 32px; text-align: center; margin-top: 80px;">
+        <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--color-brown); display: block; margin-bottom: 8px;">Penilaian Pengalaman</span>
+        <h3 style="font-family: var(--font-heading); font-size: 28px; color: var(--color-forest); margin: 0 0 12px;">Seberapa tertarik Anda pada perhiasan Artistica Jewelry?</h3>
+        <p style="font-size: 14px; color: #666; margin-bottom: 24px;">Pilihlah skala nilai dari 1 (Sangat Tidak Tertarik) hingga 5 (Sangat Tertarik):</p>
+
+
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px;">
+          <button type="button" class="btn-skor-eval tombol-sekunder" data-skor="1">1 · Sangat Tidak Tertarik</button>
+          <button type="button" class="btn-skor-eval tombol-sekunder" data-skor="2">2 · Tidak Tertarik</button>
+          <button type="button" class="btn-skor-eval tombol-sekunder" data-skor="3">3 · Netral</button>
+          <button type="button" class="btn-skor-eval tombol-sekunder" data-skor="4">4 · Tertarik</button>
+          <button type="button" class="btn-skor-eval tombol-utama" data-skor="5">5 · Sangat Tertarik</button>
+        </div>
+
+        <div id="pesan-eval-terima-kasih" style="display: none; font-size: 15px; color: var(--color-forest); font-weight: 600; padding: 16px; background: #E8F5E9; border-radius: 8px;">
+          Terima kasih atas partisipasi Anda! Tanggapan dan data riset Anda telah tersimpan secara aman.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer Resmi -->
+  <footer class="footer-utama" style="background: #25382E; color: #FFF; padding: 64px 0 32px; border-top: 1px solid rgba(255,255,255,0.1);">
+    <div class="kontainer">
+      <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 48px;">
+        <div>
+          <h3 style="font-family: var(--font-heading); font-size: 26px; color: #FFF; margin: 0 0 12px;">Artistica Jewelry</h3>
+          <p style="font-size: 14px; color: #A8B5A0; max-width: 360px; line-height: 1.7;">
+            Studio perhiasan tangan berkelanjutan berbasis di Surabaya, Indonesia. Mengolah material kaca daur ulang menjadi perhiasan bermakna tinggi sejak 2003.
+          </p>
+        </div>
+        <div>
+          <h4 style="font-family: var(--font-heading); font-size: 18px; color: #FFF; margin: 0 0 16px;">Navigasi</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; font-size: 13.5px; line-height: 2.2; color: #A8B5A0;">
+            <li><a href="index.html" style="color: inherit;">Home</a></li>
+            <li><a href="collection.html" style="color: inherit;">Collection</a></li>
+            <li><a href="the-glass-collection.html" style="color: inherit;">The Glass Collection</a></li>
+            <li><a href="custom-design.html" style="color: inherit;">Custom Design</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="font-family: var(--font-heading); font-size: 18px; color: #FFF; margin: 0 0 16px;">Hubungi Kami</h4>
+          <div style="font-size: 13.5px; color: #E8DDCD; line-height: 2;">
+            <div>Instagram: @artisticajewelry | TikTok: @artisticajewelry</div>
+            <div>WhatsApp: +62 817 0355 3530</div>
+            <div>Email: order@artisticaindo.com</div>
+          </div>
+        </div>
+      </div>
+      <div style="border-top: 1px solid rgba(255,255,255,0.12); padding-top: 24px; text-align: center; font-size: 12px; color: #8F9D95;">
+        &copy; 2026 Artistica Jewelry · Prototipe Riset Desain Berkelanjutan
+      </div>
+    </div>
+  </footer>
+
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+  <script>
+    (function() {
+      const grid = document.getElementById('grid-all-collection');
+      if (grid && typeof products !== 'undefined') {
+        grid.innerHTML = '';
+        products.forEach(prod => {
+          const isFav = setFavorit.has(prod.id);
+          const card = document.createElement('article');
+          card.className = 'kartu-produk';
+          card.innerHTML = `
+            <div class="produk-gambar-wrap placeholder-art-${prod.kategori}">
+              ${prod.isGlassCollection ? '<span class="badge-label-produk">Recycled Glass</span>' : ''}
+              <button type="button" class="btn-kartu-favorit ${isFav ? 'aktif' : ''}" data-id="${prod.id}" title="Favorit">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+              </button>
+              <img src="${prod.foto}" alt="${prod.nama}" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;">
+            </div>
+            <div class="produk-info">
+              <span class="produk-material-tag">${prod.tipeMaterial}</span>
+              <h3 class="produk-nama">${prod.nama}</h3>
+              <p class="produk-harga">Rp ${Number(prod.harga).toLocaleString('id-ID')}</p>
+              <p class="produk-deskripsi-singkat">${prod.deskripsiSingkat}</p>
+              <a href="product-detail.html?id=${prod.id}" class="produk-btn-detail" style="text-align: center; text-decoration: none; display: block;">Lihat Detail &rarr;</a>
+            </div>
+          `;
+          const btnFav = card.querySelector('.btn-kartu-favorit');
+          btnFav.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (setFavorit.has(prod.id)) {
+              setFavorit.delete(prod.id);
+              catat('favorit_mati', `${prod.kategori} | ${prod.nama}`);
+            } else {
+              setFavorit.add(prod.id);
+              catat('favorit_nyala', `${prod.kategori} | ${prod.nama}`);
+            }
+            simpanFavorit();
+            perbaruiBadgeFavorit();
+            btnFav.classList.toggle('aktif', setFavorit.has(prod.id));
+          });
+          grid.appendChild(card);
+        });
+      }
+
+      // Skor Ketertarikan
+      document.querySelectorAll('.btn-skor-eval').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const skor = btn.dataset.skor;
+          catat('skor_ketertarikan', skor);
+          const totalCerita = sessionStorage.getItem('artistica_total_durasi_cerita') || '0';
+          catat('sesi_selesai', kondisi === 'B' ? `total_cerita_ms=${totalCerita}` : 'selesai');
+          document.querySelectorAll('.btn-skor-eval').forEach(b => b.style.opacity = '0.5');
+          btn.style.opacity = '1';
+          document.getElementById('pesan-eval-terima-kasih').style.display = 'block';
+        });
+      });
+    })();
+  </script>
+  <script>
+    // The Glass Collection di dalam Collection: render produk kaca, filter, buka otomatis lewat #glass-collection, dan pencatatan
+    (function() {
+      const det = document.getElementById('glass-collection');
+      const grid = document.getElementById('grid-glass-products');
+      const filterBtns = document.querySelectorAll('.btn-filter-glass');
+      if (!det || !grid) return;
+
+      function renderGlass(filter) {
+        if (typeof products === 'undefined') return;
+        grid.innerHTML = '';
+        const glassOnly = products.filter(p => p.isGlassCollection);
+        const filtered = filter === 'all' ? glassOnly : glassOnly.filter(p => p.kategori === filter);
+        filtered.forEach(prod => {
+          const isFav = setFavorit.has(prod.id);
+          const card = document.createElement('article');
+          card.className = 'kartu-produk';
+          card.innerHTML = `
+            <div class="produk-gambar-wrap placeholder-art-${prod.kategori}">
+              <span class="badge-label-produk" style="background: #2C5E43; color: #FFF;">Recycled Glass</span>
+              <button type="button" class="btn-kartu-favorit ${isFav ? 'aktif' : ''}" data-id="${prod.id}" title="Favorit">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+              </button>
+              <img src="${prod.foto}" alt="${prod.nama}" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;">
+            </div>
+            <div class="produk-info">
+              <span class="produk-material-tag">${prod.tipeMaterial}</span>
+              <h3 class="produk-nama">${prod.nama}</h3>
+              <p class="produk-harga">Rp ${Number(prod.harga).toLocaleString('id-ID')}</p>
+              <p class="produk-deskripsi-singkat">${prod.deskripsiSingkat}</p>
+              <a href="product-detail.html?id=${prod.id}" class="produk-btn-detail" style="text-align: center; text-decoration: none; display: block;">Lihat Detail &rarr;</a>
+            </div>
+          `;
+          const btnFav = card.querySelector('.btn-kartu-favorit');
+          btnFav.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (setFavorit.has(prod.id)) {
+              setFavorit.delete(prod.id);
+              catat('favorit_mati', `${prod.kategori} | ${prod.nama}`);
+            } else {
+              setFavorit.add(prod.id);
+              catat('favorit_nyala', `${prod.kategori} | ${prod.nama}`);
+            }
+            simpanFavorit();
+            perbaruiBadgeFavorit();
+            btnFav.classList.toggle('aktif', setFavorit.has(prod.id));
+          });
+          grid.appendChild(card);
+        });
+      }
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => {
+            b.classList.remove('aktif', 'tombol-utama');
+            b.classList.add('tombol-sekunder');
+          });
+          btn.classList.add('aktif', 'tombol-utama');
+          btn.classList.remove('tombol-sekunder');
+          renderGlass(btn.dataset.filter);
+        });
+      });
+
+      det.addEventListener('toggle', () => {
+        catat('glass_collection_expand', det.open ? 'dibuka' : 'ditutup');
+      });
+
+      function bukaDariHash() {
+        if (window.location.hash === '#glass-collection') {
+          det.open = true;
+          det.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+      window.addEventListener('hashchange', bukaDariHash);
+
+      renderGlass('all');
+      bukaDariHash();
+    })();
+  </script>
+</body>
+</html>

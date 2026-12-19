@@ -1,0 +1,316 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Koleksi Perhiasan · Artistica Jewelry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar-utama">
+    <div class="nav-isi">
+      <a href="index.html" class="brand-logo" data-nav="Home">
+        <span class="brand-nama">Artistica Jewelry</span>
+        <span class="brand-tagline">Sustainable Handcrafted Glass</span>
+      </a>
+
+      <!-- Menu Navigasi Desktop -->
+      <nav class="nav-links" id="nav-links-desktop">
+        <a href="index.html" class="nav-link" data-nav="Home">Home</a>
+        <a href="how-its-made.html" class="nav-link nav-khusus-b" data-nav="How It's Made">How It's Made</a>
+        <a href="koleksi.html" class="nav-link aktif" data-nav="Koleksi">Koleksi</a>
+        <a href="custom-design.html" class="nav-link" data-nav="Custom Design">Custom Design</a>
+        <a href="wholesale.html" class="nav-link" data-nav="Wholesales">Wholesales</a>
+        <a href="jewelry-class.html" class="nav-link" data-nav="Jewelry Class">Jewelry Class</a>
+        <a href="ulasan.html" class="nav-link" data-nav="Ulasan">Ulasan</a>
+        <a href="about-us.html" class="nav-link nav-khusus-b" data-nav="About Us">About Us</a>
+        <a href="kontak.html" class="nav-link" data-nav="Kontak">Kontak</a>
+      </nav>
+
+      <div class="nav-aksi-kanan">
+        <!-- Penghitung Favorit di Navbar -->
+        <div class="nav-favorit-counter" title="Jumlah Favorit" aria-label="Jumlah Produk Favorit">
+          <span class="icon-favorit">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </span>
+          <span class="jumlah-favorit" id="badge-jumlah-favorit">0</span>
+        </div>
+
+        <!-- Tombol Hamburger Mobile -->
+        <button type="button" class="btn-hamburger" id="btn-hamburger" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="nav-drawer-mobile">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Drawer Menu Navigasi Mobile -->
+    <div id="nav-drawer-mobile" class="nav-drawer-mobile" aria-hidden="true">
+      <nav class="nav-links-mobile">
+        <a href="index.html" class="nav-link-mobile" data-nav="Home">Home</a>
+        <a href="how-its-made.html" class="nav-link-mobile nav-khusus-b" data-nav="How It's Made">How It's Made</a>
+        <a href="koleksi.html" class="nav-link-mobile aktif" data-nav="Koleksi">Koleksi</a>
+        <a href="custom-design.html" class="nav-link-mobile" data-nav="Custom Design">Custom Design</a>
+        <a href="wholesale.html" class="nav-link-mobile" data-nav="Wholesales">Wholesales</a>
+        <a href="jewelry-class.html" class="nav-link-mobile" data-nav="Jewelry Class">Jewelry Class</a>
+        <a href="ulasan.html" class="nav-link-mobile" data-nav="Ulasan">Ulasan</a>
+        <a href="about-us.html" class="nav-link-mobile nav-khusus-b" data-nav="About Us">About Us</a>
+        <a href="kontak.html" class="nav-link-mobile" data-nav="Kontak">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Katalog Perhiasan -->
+  <main class="halaman-mandiri section-katalog">
+    <div class="kontainer">
+      <div class="section-header">
+        <span class="section-eyebrow">Koleksi Eksklusif</span>
+        <h1 class="section-title">Katalog Perhiasan</h1>
+        <p class="section-subtitle">Pilih kategori untuk menjelajahi karya perhiasan tangan berkelanjutan kami.</p>
+      </div>
+
+      <!-- 4 Kategori Kartu dengan SVG garis sederhana -->
+      <div class="kategori-nav" role="tablist" aria-label="Kategori Perhiasan">
+        <button type="button" class="kartu-kategori aktif" data-kategori="cincin" role="tab" aria-selected="true">
+          <span class="kategori-ikon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="14" r="7"></circle>
+              <path d="M9 7l3-4 3 4"></path>
+              <path d="M10 7h4"></path>
+            </svg>
+          </span>
+          <span class="kategori-nama">Rings</span>
+          <span class="kategori-sub">Cincin</span>
+        </button>
+
+        <button type="button" class="kartu-kategori" data-kategori="kalung" role="tab" aria-selected="false">
+          <span class="kategori-ikon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 3c0 7 2.5 13 6 13s6-6 6-13"></path>
+              <circle cx="12" cy="18" r="2.5"></circle>
+            </svg>
+          </span>
+          <span class="kategori-nama">Necklaces</span>
+          <span class="kategori-sub">Kalung</span>
+        </button>
+
+        <button type="button" class="kartu-kategori" data-kategori="gelang" role="tab" aria-selected="false">
+          <span class="kategori-ikon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="12" cy="12" rx="9" ry="6"></ellipse>
+              <circle cx="12" cy="6" r="1.5"></circle>
+              <circle cx="7" cy="8" r="1.5"></circle>
+              <circle cx="17" cy="8" r="1.5"></circle>
+            </svg>
+          </span>
+          <span class="kategori-nama">Bracelets</span>
+          <span class="kategori-sub">Gelang</span>
+        </button>
+
+        <button type="button" class="kartu-kategori" data-kategori="anting" role="tab" aria-selected="false">
+          <span class="kategori-ikon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="8" cy="5" r="2"></circle>
+              <path d="M8 7v6"></path>
+              <path d="M6 13l2 4 2-4z"></path>
+              <circle cx="16" cy="5" r="2"></circle>
+              <path d="M16 7v6"></path>
+              <path d="M14 13l2 4 2-4z"></path>
+            </svg>
+          </span>
+          <span class="kategori-nama">Earrings</span>
+          <span class="kategori-sub">Anting</span>
+        </button>
+      </div>
+
+      <!-- Grid Kartu Produk -->
+      <div id="grid-produk" class="grid-produk" aria-live="polite">
+        <!-- Diisi otomatis melalui JavaScript dari products.js -->
+      </div>
+
+      <!-- Tombol Selesai di Bawah Katalog -->
+      <div class="katalog-footer-aksi">
+        <button type="button" id="tombol-selesai" class="tombol-selesai">Selesai Menjelajah</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Detail Produk -->
+  <div id="modal-produk" class="modal-backdrop" aria-hidden="true" style="display: none;">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-nama-produk">
+      <button type="button" class="modal-tutup" id="modal-btn-tutup" aria-label="Tutup Detail">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E2823" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      
+      <div class="modal-konten-wrap">
+        <div class="modal-gambar-wrap">
+          <div id="modal-placeholder-gambar" class="modal-placeholder-gambar"></div>
+          <span id="modal-badge-label" class="badge-label-modal"></span>
+        </div>
+
+        <div class="modal-info">
+          <p id="modal-kategori-label" class="modal-kategori-label"></p>
+          <h2 id="modal-nama-produk" class="modal-nama-produk" style="font-size: 24px; margin: 0 0 8px;"></h2>
+          <p id="modal-harga" class="modal-harga"></p>
+          <p id="modal-deskripsi" class="modal-deskripsi"></p>
+
+          <div class="modal-spesifikasi">
+            <div class="spek-baris">
+              <span class="spek-kunci">Tipe Material</span>
+              <span id="modal-material" class="spek-nilai"></span>
+            </div>
+            <div class="spek-baris">
+              <span class="spek-kunci">Pilihan Ukuran</span>
+              <span id="modal-ukuran" class="spek-nilai"></span>
+            </div>
+            <div class="spek-baris">
+              <span class="spek-kunci">Warna Kaca / Batu</span>
+              <span id="modal-warna" class="spek-nilai"></span>
+            </div>
+          </div>
+
+          <div class="modal-aksi">
+            <button type="button" id="modal-btn-favorit" class="btn-favorit-toggle">
+              <span class="btn-favorit-ikon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+              </span>
+              <span id="modal-teks-favorit">Tambah ke Favorit</span>
+            </button>
+            <button type="button" id="modal-btn-tutup-bawah" class="tombol-sekunder">Tutup</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Pertanyaan Evaluasi & Selesai -->
+  <div id="modal-evaluasi" class="modal-backdrop" aria-hidden="true" style="display: none;">
+    <div class="modal-dialog modal-dialog-evaluasi" role="dialog" aria-modal="true">
+      
+      <!-- Langkah 1: Penilaian Skor Ketertarikan -->
+      <div id="layar-skor" class="layar-evaluasi">
+        <span class="evaluasi-ikon">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#A17B60" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7-6.3-4.6-6.3 4.6 2.3-7-6-4.6h7.6z"></path>
+          </svg>
+        </span>
+        <h3 class="evaluasi-tanya">Seberapa tertarik Anda pada perhiasan Artistica Jewelry?</h3>
+        <p class="evaluasi-petunjuk">Pilihlah skala nilai dari 1 (Sangat Tidak Tertarik) hingga 5 (Sangat Tertarik):</p>
+        
+        <div class="skala-skor" role="group" aria-label="Skala ketertarikan 1 sampai 5">
+          <button type="button" class="btn-skor" data-skor="1">
+            <span class="skor-angka">1</span>
+            <span class="skor-label">Sangat Tidak Tertarik</span>
+          </button>
+          <button type="button" class="btn-skor" data-skor="2">
+            <span class="skor-angka">2</span>
+            <span class="skor-label">Tidak Tertarik</span>
+          </button>
+          <button type="button" class="btn-skor" data-skor="3">
+            <span class="skor-angka">3</span>
+            <span class="skor-label">Netral</span>
+          </button>
+          <button type="button" class="btn-skor" data-skor="4">
+            <span class="skor-angka">4</span>
+            <span class="skor-label">Tertarik</span>
+          </button>
+          <button type="button" class="btn-skor" data-skor="5">
+            <span class="skor-angka">5</span>
+            <span class="skor-label">Sangat Tertarik</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Langkah 2: Layar Terima Kasih -->
+      <div id="layar-terimakasih" class="layar-evaluasi" style="display: none;">
+        <span class="ikon-terimakasih">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#344B3F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+        </span>
+        <h3 class="evaluasi-tanya">Terima Kasih atas Partisipasi Anda</h3>
+        <p class="evaluasi-pesan">
+          Sesi evaluasi telah selesai dan respons Anda telah berhasil tercatat dengan baik.
+        </p>
+        <div class="evaluasi-aksi">
+          <button type="button" id="tombol-unduh-terimakasih" class="tombol-utama">Unduh CSV Data</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer Halaman -->
+  <footer class="footer-utama">
+    <div class="kontainer">
+      <p class="footer-brand">Artistica Jewelry</p>
+      <p class="disclaimer-footer">Produk dan harga bersifat contoh</p>
+      <p class="footer-copy">&copy; 2026 Artistica Jewelry · Prototipe Riset Desain Berkelanjutan</p>
+    </div>
+  </footer>
+
+  <!-- Panel Peneliti (Collapsible Accordion, Default Hidden untuk Peserta) -->
+  <aside class="panel-peneliti-wrapper" style="display: none;">
+    <details id="panel-peneliti" class="panel-peneliti">
+      <summary class="panel-peneliti-summary">
+        <span class="summary-title">⚙ Panel Peneliti (Data &amp; Log Pengujian)</span>
+        <span class="summary-badge" id="badge-total-log">0 log</span>
+      </summary>
+      
+      <div class="panel-peneliti-body">
+        <div class="peneliti-info-bar">
+          <div class="peneliti-stat">
+            <span>Kode Peserta:</span> <strong id="info-kode-peserta">-</strong>
+          </div>
+          <div class="peneliti-stat">
+            <span>Kondisi Aktif:</span> <strong id="info-kondisi-aktif">-</strong>
+          </div>
+          <div class="peneliti-stat">
+            <span>Waktu Berjalan:</span> <strong id="info-waktu-ms">0 ms</strong>
+          </div>
+        </div>
+
+        <div class="peneliti-aksi-bar">
+          <button type="button" id="tombol-unduh" class="tombol-utama tombol-kecil">Unduh CSV</button>
+          <button type="button" id="tombol-hapus" class="tombol-bahaya tombol-kecil">Hapus Log</button>
+        </div>
+
+        <div class="tabel-log-scroll">
+          <table class="tabel-log">
+            <thead>
+              <tr>
+                <th>Waktu (WIB)</th>
+                <th>Peserta</th>
+                <th>Kondisi</th>
+                <th>Kejadian</th>
+                <th>Detail</th>
+                <th>ms</th>
+              </tr>
+            </thead>
+            <tbody id="isi-log">
+              <!-- Baris log tercatat -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+  </aside>
+
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

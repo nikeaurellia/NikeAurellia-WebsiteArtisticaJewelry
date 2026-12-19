@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Researcher Dashboard · Artistica Jewelry Riset</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .dashboard-body {
+      background: #F4F1EA;
+      color: #1E2823;
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+    .dash-header {
+      background: #25382E;
+      color: #FFF;
+      padding: 24px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    }
+    .dash-header h1 {
+      font-family: var(--font-heading);
+      font-size: 24px;
+      margin: 0;
+      letter-spacing: 0.5px;
+    }
+    .dash-header p {
+      font-size: 13px;
+      color: #A8B5A0;
+      margin: 4px 0 0;
+    }
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 24px;
+    }
+    @media (max-width: 992px) {
+      .dash-grid { grid-template-columns: 1fr; }
+    }
+    .dash-card {
+      background: #FFFFFF;
+      border: 1px solid #E2DAD0;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(52, 75, 63, 0.05);
+    }
+    .dash-card h2 {
+      font-family: var(--font-heading);
+      font-size: 19px;
+      color: #344B3F;
+      margin: 0 0 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #EFEAE0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .badge-status {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+    .badge-active { background: #E8F5E9; color: #2E7D32; }
+    .badge-standby { background: #FFF3E0; color: #E65100; }
+    .badge-done { background: #E3F2FD; color: #1565C0; }
+
+    .ctrl-group {
+      margin-bottom: 16px;
+    }
+    .ctrl-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #556B5F;
+      margin-bottom: 6px;
+    }
+    .ctrl-row {
+      display: flex;
+      gap: 12px;
+    }
+    .btn-select {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1px solid #D0C8BC;
+      border-radius: 8px;
+      background: #FAF8F5;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+    }
+    .btn-select.aktif {
+      background: #344B3F;
+      color: #FFF;
+      border-color: #344B3F;
+    }
+    .action-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .action-row .tombol-utama {
+      flex: 1;
+      text-align: center;
+    }
+    .btn-danger {
+      background: #A83A42 !important;
+      border-color: #A83A42 !important;
+      color: #FFF !important;
+    }
+    .btn-danger:hover {
+      background: #87282F !important;
+    }
+
+    /* URL Generator Box */
+    .url-box {
+      background: #F8F6F0;
+      border: 1px dashed #C8BFB2;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-family: monospace;
+      font-size: 13px;
+      color: #2C5E43;
+      word-break: break-all;
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Task Checklist */
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-bottom: 1px solid #F0ECE4;
+      font-size: 13.5px;
+    }
+    .task-item:last-child { border-bottom: none; }
+    .task-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: bold;
+    }
+    .task-done { background: #4CAF50; color: #FFF; }
+    .task-pending { background: #E0E0E0; color: #777; }
+
+    /* Chart Bars SVG Style */
+    .stat-comparison-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .stat-bar-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .stat-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .stat-bar-track {
+      background: #EAE6DE;
+      height: 14px;
+      border-radius: 99px;
+      overflow: hidden;
+      display: flex;
+    }
+    .bar-cond-a { background: #A8B5A0; height: 100%; transition: width 0.4s ease; }
+    .bar-cond-b { background: #344B3F; height: 100%; transition: width 0.4s ease; }
+
+    /* Table Log */
+    .log-table-wrap {
+      max-height: 380px;
+      overflow-y: auto;
+      margin-top: 12px;
+      border: 1px solid #E2DAD0;
+      border-radius: 8px;
+    }
+    .table-dash {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      text-align: left;
+    }
+    .table-dash th {
+      background: #FAF8F5;
+      padding: 10px 12px;
+      position: sticky;
+      top: 0;
+      border-bottom: 1px solid #DDD;
+      font-weight: 700;
+      color: #344B3F;
+    }
+    .table-dash td {
+      padding: 8px 12px;
+      border-bottom: 1px solid #EFEAE0;
+    }
+    .table-dash tr:nth-child(even) { background: #FAFAFA; }
+  </style>
+</head>
+<body class="dashboard-body">
+
+  <header class="dash-header">
+    <div>
+      <h1>Researcher Dashboard · Artistica Jewelry</h1>
+      <p>Pusat Kendali Pengujian A/B Testing &amp; Monitoring User Experiment</p>
+    </div>
+    <div style="display: flex; gap: 12px; align-items: center;">
+      <a href="index.html" id="btn-lihat-website" target="_blank" class="tombol-sekunder" style="color: #FFF; border-color: rgba(255,255,255,0.4); padding: 8px 16px; font-size: 12px;">Lihat Live Website &rarr;</a>
+      <button type="button" id="btn-export-csv" class="tombol-utama" style="padding: 10px 20px; font-size: 12px; background: #A8B5A0; border-color: #A8B5A0; color: #1E2823;">Unduh Data CSV</button>
+    </div>
+  </header>
+
+  <main class="kontainer" style="max-width: 1240px; margin-top: 24px;">
+
+    <!-- BARIS 1: Kontrol Sesi & Live Task Checklist -->
+    <div class="dash-grid" style="grid-template-columns: 1fr;">
+      
+      <!-- KARTU 1: PENGATURAN PARTISIPAN & SESI -->
+      <div class="dash-card">
+        <h2>
+          <span>Konfigurasi Sesi Pengujian</span>
+          <span id="badge-sesi" class="badge-status badge-standby">Standby</span>
+        </h2>
+
+        <div class="ctrl-group">
+          <label>Pilih Partisipan</label>
+          <div class="ctrl-row">
+            <button type="button" class="btn-select btn-peserta aktif" data-peserta="P01">Partisipan 1 (P01)</button>
+            <button type="button" class="btn-select btn-peserta" data-peserta="P02">Partisipan 2 (P02)</button>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <label>Kondisi Pengalaman Website</label>
+          <div class="ctrl-row">
+            <button type="button" class="btn-select btn-kondisi aktif" data-kondisi="A">Kondisi A</button>
+            <button type="button" class="btn-select btn-kondisi" data-kondisi="B">Kondisi B</button>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <label>Skenario Pengujian</label>
+          <div class="ctrl-row">
+            <button type="button" class="btn-select btn-skenario aktif" data-skenario="1" title="Brand Identity &amp; Material Awareness">Skenario 1</button>
+            <button type="button" class="btn-select btn-skenario" data-skenario="2" title="Process Transparency &amp; Trust">Skenario 2</button>
+          </div>
+          <div style="font-size: 11.5px; color: #666; margin-top: 8px; padding: 8px 12px; background: #FAF8F5; border-radius: 6px; border: 1px solid #EFEAE0; line-height: 1.6;">
+            <span id="label-skenario-desc">Target : Temukan cincin berbahan kaca daur ulang, lalu buka halaman detailnya!</span>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" id="btn-start-session" class="tombol-utama">Mulai Sesi Sekarang</button>
+          <button type="button" id="btn-end-session" class="tombol-sekunder" style="border-color: #C0B8AD;">Akhiri Sesi</button>
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- BARIS 3: TABEL INTERACTION LOG DENGAN FILTER -->
+    <div class="dash-card" style="margin-top: 24px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <div>
+          <h2 style="margin: 0; border: none; padding: 0;">Log Aktivitas Partisipan Real-Time</h2>
+          <span id="jumlah-log" style="font-size: 11.5px; color: #888;"></span>
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <select id="filter-peserta" style="padding: 6px 12px; border-radius: 6px; border: 1px solid #CCC; font-size: 12px;">
+            <option value="ALL">Semua Partisipan</option>
+            <option value="P01">Partisipan P01</option>
+            <option value="P02">Partisipan P02</option>
+          </select>
+          <select id="filter-kondisi" style="padding: 6px 12px; border-radius: 6px; border: 1px solid #CCC; font-size: 12px;">
+            <option value="ALL">Semua Kondisi</option>
+            <option value="A">Kondisi A</option>
+            <option value="B">Kondisi B</option>
+          </select>
+          <select id="filter-skenario" style="padding: 6px 12px; border-radius: 6px; border: 1px solid #CCC; font-size: 12px;">
+            <option value="ALL">Semua Skenario</option>
+            <option value="1">Skenario 1</option>
+            <option value="2">Skenario 2</option>
+          </select>
+          <button type="button" id="btn-hapus-log-dash" class="tombol-sekunder btn-danger" style="padding: 6px 14px; font-size: 11px;">Hapus Log</button>
+        </div>
+      </div>
+
+      <div class="log-table-wrap">
+        <table class="table-dash">
+          <thead>
+            <tr>
+              <th>Waktu (WIB)</th>
+              <th>Session ID</th>
+              <th>Peserta</th>
+              <th>Kondisi</th>
+              <th>Skenario</th>
+              <th>Halaman</th>
+              <th>Kejadian</th>
+              <th>Jumlah Klik</th>
+              <th>Durasi Waktu (detik)</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-log-dash">
+            <!-- Diisi otomatis dari localStorage -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // Logic Khusus Dashboard Peneliti
+    (function() {
+      let curPeserta = 'P01';
+      let curKondisi = 'A';
+      let curSkenario = '1';
+
+      const DESKRIPSI_SKENARIO = {
+        '1': 'Target : Temukan cincin berbahan kaca daur ulang, lalu buka halaman detailnya!',
+        '2': 'Target : Temukan informasi proses pengolahan material limbah kaca!'
+      };
+
+      const btnPeserta = document.querySelectorAll('.btn-peserta');
+      const btnKondisi = document.querySelectorAll('.btn-kondisi');
+      const btnSkenario = document.querySelectorAll('.btn-skenario');
+      const btnLihatWebsite = document.getElementById('btn-lihat-website');
+      const btnStart = document.getElementById('btn-start-session');
+      const btnEnd = document.getElementById('btn-end-session');
+      const badgeSesi = document.getElementById('badge-sesi');
+      const tbodyLog = document.getElementById('tbody-log-dash');
+      const labelSkenarioDesc = document.getElementById('label-skenario-desc');
+
+      function updateUrlPreview() {
+        const fullUrl = `index.html?p=${curPeserta}&k=${curKondisi}&s=${curSkenario}`;
+        if (btnLihatWebsite) btnLihatWebsite.href = fullUrl;
+        if (labelSkenarioDesc) {
+          labelSkenarioDesc.textContent = DESKRIPSI_SKENARIO[curSkenario] || '';
+        }
+      }
+
+      btnPeserta.forEach(btn => {
+        btn.addEventListener('click', () => {
+          btnPeserta.forEach(b => b.classList.remove('aktif'));
+          btn.classList.add('aktif');
+          curPeserta = btn.dataset.peserta;
+          updateUrlPreview();
+        });
+      });
+
+      btnKondisi.forEach(btn => {
+        btn.addEventListener('click', () => {
+          btnKondisi.forEach(b => b.classList.remove('aktif'));
+          btn.classList.add('aktif');
+          curKondisi = btn.dataset.kondisi;
+          updateUrlPreview();
+        });
+      });
+
+      btnSkenario.forEach(btn => {
+        btn.addEventListener('click', () => {
+          btnSkenario.forEach(b => b.classList.remove('aktif'));
+          btn.classList.add('aktif');
+          curSkenario = btn.dataset.skenario;
+          updateUrlPreview();
+        });
+      });
+
+      if (btnStart) {
+        btnStart.addEventListener('click', () => {
+          const sSuffix = curSkenario ? `-S${curSkenario}` : '';
+          const newSessionId = `SES-${Date.now().toString(36).toUpperCase()}-${curPeserta}-${curKondisi}${sSuffix}`;
+          
+          sessionStorage.setItem('artistica_sesi_aktif', 'true');
+          sessionStorage.setItem('artistica_session_id', newSessionId);
+          sessionStorage.setItem('artistica_waktu_mulai_epoch', String(Date.now()));
+          sessionStorage.setItem('artistica_kode_peserta', curPeserta);
+          sessionStorage.setItem('artistica_kondisi', curKondisi);
+          sessionStorage.setItem('artistica_skenario', curSkenario);
+          sessionStorage.setItem('artistica_is_admin', 'true');
+          sessionStorage.removeItem('artistica_tasks_status');
+          sessionStorage.removeItem('artistica_jumlah_klik');
+
+          // Simpan juga ke localStorage agar tab/window baru langsung sinkron tanpa tertukar peserta lama
+          try {
+            localStorage.setItem('artistica_active_session_config', JSON.stringify({
+              sessionId: newSessionId,
+              kodePeserta: curPeserta,
+              kondisi: curKondisi,
+              skenario: curSkenario,
+              waktuMulai: Date.now()
+            }));
+          } catch (e) {}
+
+          if (typeof setSesiVariables === 'function') {
+            setSesiVariables(curPeserta, curKondisi, curSkenario);
+          }
+
+          badgeSesi.className = 'badge-status badge-active';
+          badgeSesi.textContent = 'Berlangsung';
+
+          catat('sesi_mulai', `mode=researcher_dashboard | kondisi=${curKondisi} | skenario=${curSkenario}`);
+          
+          const fullUrl = `index.html?p=${curPeserta}&k=${curKondisi}&s=${curSkenario}`;
+          if (confirm(`Sesi ${newSessionId} dimulai!\nPartisipan: ${curPeserta} | Kondisi: ${curKondisi} | Skenario: ${curSkenario}\n\nKlik OK untuk langsung membuka website partisipan.`)) {
+            window.open(fullUrl, '_blank');
+          }
+          renderTable();
+        });
+      }
+
+      if (btnEnd) {
+        btnEnd.addEventListener('click', () => {
+          catat('sesi_selesai', 'diakhiri_oleh_peneliti');
+          badgeSesi.className = 'badge-status badge-done';
+          badgeSesi.textContent = 'Selesai';
+
+          // Bersihkan data sesi yang aktif baik di sessionStorage maupun localStorage
+          sessionStorage.removeItem('artistica_sesi_aktif');
+          sessionStorage.removeItem('artistica_session_id');
+          sessionStorage.removeItem('artistica_waktu_mulai_epoch');
+          sessionStorage.removeItem('artistica_kode_peserta');
+          sessionStorage.removeItem('artistica_kondisi');
+          sessionStorage.removeItem('artistica_skenario');
+          sessionStorage.removeItem('artistica_tasks_status');
+          sessionStorage.removeItem('artistica_jumlah_klik');
+
+          try {
+            localStorage.removeItem('artistica_active_session_config');
+          } catch (e) {}
+
+          alert('Sesi pengujian telah ditandai selesai. Sesi berikutnya dapat dimulai kembali dengan peserta atau skenario baru.');
+          renderTable();
+        });
+      }
+
+      // ---------- Helper aman (tidak error bila elemen tidak ada) ----------
+      function setText(id, v) { const el = document.getElementById(id); if (el) el.textContent = v; }
+      function setWidth(id, pct) {
+        const el = document.getElementById(id);
+        if (el) el.style.width = Math.max(0, Math.min(100, pct)) + '%';
+      }
+      function esc(v) {
+        return String(v === undefined || v === null ? '' : v)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+      function ambilLog() {
+        try { return (typeof muatLog === 'function') ? muatLog() : []; } catch (e) { return []; }
+      }
+
+      // ---------- Status badge sesi mengikuti sesi aktif ----------
+      function sinkronBadge() {
+        if (!badgeSesi) return;
+        let aktif = false;
+        try { aktif = !!localStorage.getItem('artistica_active_session_config'); } catch (e) {}
+        if (aktif) {
+          badgeSesi.className = 'badge-status badge-active';
+          badgeSesi.textContent = 'Berlangsung';
+        } else if (badgeSesi.textContent === 'Berlangsung') {
+          badgeSesi.className = 'badge-status badge-standby';
+          badgeSesi.textContent = 'Standby';
+        }
+      }
+
+      // ---------- Tabel log (hanya digambar ulang bila ada perubahan) ----------
+      let sigTerakhir = '';
+      function renderTable(hanyaJikaBerubah) {
+        if (!tbodyLog) return;
+        const logs = ambilLog();
+        const fPeserta = document.getElementById('filter-peserta').value;
+        const fKondisi = document.getElementById('filter-kondisi').value;
+        const fSkenario = document.getElementById('filter-skenario').value;
+
+        const terakhir = logs.length ? logs[logs.length - 1] : null;
+        const sig = [logs.length, terakhir ? terakhir.waktu : '', terakhir ? terakhir.jumlah_klik : '', fPeserta, fKondisi, fSkenario].join('|');
+        if (hanyaJikaBerubah && sig === sigTerakhir) return;
+        sigTerakhir = sig;
+
+        const filtered = logs.filter(row => {
+          if (fPeserta !== 'ALL' && row.peserta !== fPeserta) return false;
+          if (fKondisi !== 'ALL' && row.kondisi !== fKondisi) return false;
+          if (fSkenario !== 'ALL' && (row.skenario || '') !== fSkenario) return false;
+          return true;
+        });
+
+        const labelSkenario = (sk) => {
+          if (sk === '1') return '<span style="background:#E8F5E9;color:#2E7D32;padding:2px 7px;border-radius:99px;font-size:11px;font-weight:700;">S1</span>';
+          if (sk === '2') return '<span style="background:#E3F2FD;color:#1565C0;padding:2px 7px;border-radius:99px;font-size:11px;font-weight:700;">S2</span>';
+          return '<span style="color:#999;font-size:11px;">-</span>';
+        };
+
+        const wrap = document.querySelector('.log-table-wrap');
+        const posisiScroll = wrap ? wrap.scrollTop : 0;
+        tbodyLog.innerHTML = '';
+
+        if (!filtered.length) {
+          const tr = document.createElement('tr');
+          tr.innerHTML = '<td colspan="9" style="text-align:center;color:#999;padding:28px;">Belum ada log yang cocok. Mulai sesi atau buka website partisipan di browser ini.</td>';
+          tbodyLog.appendChild(tr);
+        }
+
+        filtered.slice().reverse().forEach(row => {
+          let durasiWaktu = '-';
+          try { durasiWaktu = detikBaris(row); } catch (e) {}
+          const jam = row.waktu_wib || (row.waktu ? String(row.waktu).slice(11, 19) : '-');
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${esc(jam)}</td>
+            <td style="font-family: monospace; font-size: 11px;">${esc(row.session_id || '-')}</td>
+            <td><strong>${esc(row.peserta)}</strong></td>
+            <td><span class="badge-status ${row.kondisi === 'B' ? 'badge-active' : 'badge-standby'}">${esc(row.kondisi)}</span></td>
+            <td>${labelSkenario(row.skenario || '')}</td>
+            <td>${esc(row.halaman || '-')}</td>
+            <td><strong>${esc(row.kejadian)}</strong></td>
+            <td>${row.jumlah_klik !== undefined ? esc(row.jumlah_klik) : '-'}</td>
+            <td>${esc(durasiWaktu)} detik</td>
+          `;
+          tbodyLog.appendChild(tr);
+        });
+
+        if (wrap) wrap.scrollTop = posisiScroll;
+        setText('jumlah-log', filtered.length + ' dari ' + logs.length + ' kejadian');
+      }
+
+      document.getElementById('filter-peserta').addEventListener('change', () => renderTable());
+      document.getElementById('filter-kondisi').addEventListener('change', () => renderTable());
+      document.getElementById('filter-skenario').addEventListener('change', () => renderTable());
+
+      document.getElementById('btn-export-csv').addEventListener('click', () => {
+        if (typeof unduhCSV === 'function') unduhCSV();
+      });
+
+      document.getElementById('btn-hapus-log-dash').addEventListener('click', () => {
+        if (confirm('PERINGATAN PENELITI: Apakah Anda yakin ingin mengosongkan seluruh riwayat log eksperimen di browser ini?')) {
+          localStorage.removeItem('vibe-coding-log');
+          sessionStorage.removeItem('artistica_tasks_status');
+          sessionStorage.removeItem('artistica_jumlah_klik');
+          renderTable();
+        }
+      });
+
+      // Real-time: tab lain (website partisipan) menulis log -> dashboard langsung ikut
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'vibe-coding-log' || e.key === 'artistica_active_session_config' || e.key === null) {
+          renderTable();
+          sinkronBadge();
+        }
+      });
+
+      updateUrlPreview();
+      renderTable();
+      sinkronBadge();
+      // Cadangan bila event storage tidak terkirim: cek ulang tiap 2 detik
+      setInterval(() => {
+        renderTable(true);
+        sinkronBadge();
+      }, 2000);
+    })();
+  </script>
+</body>
+</html>

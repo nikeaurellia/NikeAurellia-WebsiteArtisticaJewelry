@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How It's Made · 8 Tahap Visual Storytelling · Artistica Jewelry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .story-hero {
+      background: linear-gradient(rgba(30, 40, 35, 0.4), rgba(30, 40, 35, 0.7)), url('https://i.pinimg.com/1200x/60/64/58/6064581e4dbf75eee59cd06ddde2157d.jpg?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+      color: #FFF;
+      padding: 100px 24px;
+      text-align: center;
+    }
+    .story-hero h1 {
+      font-family: var(--font-heading);
+      font-size: 46px;
+      margin: 0 0 16px;
+      color: #FFF;
+    }
+    .story-hero p {
+      font-family: var(--font-subheading);
+      font-size: 22px;
+      font-style: italic;
+      color: #E8DDCD;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .timeline-editorial {
+      max-width: 1080px;
+      margin: 80px auto;
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 72px;
+    }
+    .tahap-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .tahap-row:nth-child(even) {
+      direction: rtl;
+    }
+    .tahap-row:nth-child(even) .tahap-content {
+      direction: ltr;
+    }
+    @media (max-width: 800px) {
+      .tahap-row, .tahap-row:nth-child(even) {
+        grid-template-columns: 1fr;
+        direction: ltr;
+        gap: 24px;
+      }
+    }
+    .tahap-img-box {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-medium);
+      aspect-ratio: 4/3;
+      background: #E8DDCD;
+    }
+    .tahap-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .tahap-img-box:hover img {
+      transform: scale(1.03);
+    }
+    .tahap-content {
+      padding: 12px 0;
+    }
+    .tahap-badge {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--color-brown);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .tahap-title {
+      font-family: var(--font-heading);
+      font-size: 28px;
+      color: var(--color-forest);
+      margin: 0 0 14px;
+      line-height: 1.25;
+    }
+    .tahap-desc {
+      font-size: 15px;
+      color: #555;
+      line-height: 1.8;
+      margin: 0;
+    }
+    /* Dua panel expand: Limbah Kaca & Non Limbah Kaca */
+    .hm-expand-wrap {
+      max-width: 1080px;
+      margin: 56px auto 0;
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .hm-expand {
+      background: #FFF;
+      border: 1px solid var(--color-card-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-subtle);
+      overflow: hidden;
+    }
+    .hm-expand[open] { border-color: var(--color-sage); box-shadow: var(--shadow-medium); }
+    .hm-expand > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .hm-expand > summary::-webkit-details-marker { display: none; }
+    .hm-expand-eyebrow {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--color-brown);
+      margin-bottom: 6px;
+    }
+    .hm-expand-title {
+      font-family: var(--font-heading);
+      font-size: 28px;
+      color: var(--color-forest);
+      margin: 0 0 6px;
+    }
+    .hm-expand-sub { font-size: 14.5px; color: #666; margin: 0; line-height: 1.6; }
+    .hm-expand-arrow {
+      flex: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--color-card-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-forest);
+      transition: transform 0.3s ease;
+    }
+    .hm-expand[open] .hm-expand-arrow { transform: rotate(180deg); }
+    .hm-expand-body { border-top: 1px solid var(--color-card-border); }
+    .hm-expand-body .timeline-editorial { margin: 48px auto; }
+    .hm-material-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      padding: 32px;
+    }
+    @media (max-width: 900px) {
+      .hm-material-grid { grid-template-columns: 1fr; padding: 20px; }
+      .hm-expand > summary { padding: 22px 20px; }
+    }
+    .hm-material-card {
+      background: #FAF8F5;
+      border: 1px solid var(--color-card-border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+    .hm-material-card h3 {
+      font-family: var(--font-heading);
+      font-size: 24px;
+      color: var(--color-forest);
+      margin: 0 0 4px;
+    }
+    .hm-material-tag {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--color-brown);
+      margin-bottom: 12px;
+    }
+    .hm-material-card > p { font-size: 14px; color: #555; line-height: 1.7; margin: 0 0 14px; }
+    .hm-steps { margin: 0; padding-left: 20px; font-size: 13.5px; color: #555; line-height: 1.7; }
+    .hm-steps li { margin-bottom: 8px; }
+    .hm-steps strong { color: var(--color-forest); }
+    .cta-finish-wrap {
+      background: #FAF8F5;
+      border: 1px solid var(--color-card-border);
+      border-radius: var(--radius-md);
+      padding: 48px 32px;
+      text-align: center;
+      margin: 80px auto;
+      max-width: 840px;
+    }
+  </style>
+</head>
+<body class="kondisi-b">
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar-utama">
+    <div class="nav-isi">
+      <a href="index.html" class="brand-logo" data-nav="Home">
+        <span class="brand-nama">Artistica Jewelry</span>
+        <span class="brand-tagline">Sustainable Handcrafted Glass</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links-desktop">
+        <a href="index.html" class="nav-link" data-nav="Home">Home</a>
+        <a href="how-its-made.html" class="nav-link nav-khusus-b aktif" data-nav="How It's Made">How It's Made</a>
+        <a href="glasswaste-value.html" class="nav-link nav-khusus-b" data-nav="Glasswaste Value?">Glasswaste Value?</a>
+        <a href="collection.html" class="nav-link" data-nav="Collection">Collection</a>
+        <a href="the-glass-collection.html" class="nav-link" data-nav="The Glass Collection">The Glass Collection</a>
+        <a href="wholesale.html" class="nav-link" data-nav="Wholesales">Wholesales</a>
+        <a href="jewelry-class.html" class="nav-link" data-nav="Jewelry Class">Jewelry Class</a>
+        <a href="reviews.html" class="nav-link" data-nav="Review">Review</a>
+        <a href="our-story.html" class="nav-link" data-nav="Our Story">Our Story</a>
+      </nav>
+
+      <div class="nav-aksi-kanan">
+        <div class="nav-favorit-counter" title="Jumlah Favorit" aria-label="Jumlah Produk Favorit">
+          <span class="icon-favorit">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </span>
+          <span class="jumlah-favorit" id="badge-jumlah-favorit">0</span>
+        </div>
+        <button type="button" class="btn-hamburger" id="btn-hamburger" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="nav-drawer-mobile">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <div id="nav-drawer-mobile" class="nav-drawer-mobile" aria-hidden="true">
+      <nav class="nav-links-mobile">
+        <a href="index.html" class="nav-link-mobile" data-nav="Home">Home</a>
+        <a href="how-its-made.html" class="nav-link-mobile nav-khusus-b aktif" data-nav="How It's Made">How It's Made</a>
+        <a href="glasswaste-value.html" class="nav-link-mobile nav-khusus-b" data-nav="Glasswaste Value?">Glasswaste Value?</a>
+        <a href="collection.html" class="nav-link-mobile" data-nav="Collection">Collection</a>
+        <a href="the-glass-collection.html" class="nav-link-mobile" data-nav="The Glass Collection">The Glass Collection</a>
+        <a href="wholesale.html" class="nav-link-mobile" data-nav="Wholesales">Wholesales</a>
+        <a href="jewelry-class.html" class="nav-link-mobile" data-nav="Jewelry Class">Jewelry Class</a>
+        <a href="reviews.html" class="nav-link-mobile" data-nav="Review">Review</a>
+        <a href="our-story.html" class="nav-link-mobile" data-nav="Our Story">Our Story</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="story-hero">
+      <div class="kontainer">
+        <span style="font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: #A8B5A0; display: block; margin-bottom: 12px;">THE MAKING OF RECYCLED GLASS JEWELRY</span>
+        <h1>How It's Made</h1>
+        <p>"Ikuti perjalanan pecahan kaca yang dimanfaatkan kembali, melalui delapan tahapan pengerjaan hingga menjadi bagian dari perhiasan Artistica. Setiap proses mengandalkan ketelitian, keterampilan, dan sentuhan tangan para perajin kami."</p>
+      </div>
+    </section>
+
+    <div class="hm-expand-wrap">
+    <!-- EXPAND 1: LIMBAH KACA -->
+    <details class="hm-expand" id="expand-limbah-kaca" data-expand="Limbah Kaca">
+      <summary>
+        <div>
+          <span class="hm-expand-eyebrow">Jalur 01 · Daur Ulang</span>
+          <h2 class="hm-expand-title">Limbah Kaca</h2>
+          <p class="hm-expand-sub">Delapan tahap mengubah pecahan botol kaca menjadi perhiasan bernilai seni tinggi.</p>
+        </div>
+        <span class="hm-expand-arrow" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+        </span>
+      </summary>
+      <div class="hm-expand-body">
+    <div class="timeline-editorial" id="timeline-tahap">
+      <!-- TAHAP 1: GLASS COLLECTION -->
+      <article class="tahap-row">
+        <div class="tahap-img-box">
+          <img src="https://i.pinimg.com/736x/55/0c/c1/550cc11fc5448246b80f22781bfccf34.jpg?auto=format&fit=crop&w=800&q=80" alt="Tahap 1: Glass Collection - Bank Sampah">
+        </div>
+        <div class="tahap-content">
+          <span class="tahap-badge">TAHAP 01 · SUMBER MATERIAL</span>
+          <h2 class="tahap-title">Glass Collection</h2>
+          <p class="tahap-desc">
+           Pecahan kaca dikumpulkan melalui kerja sama dengan mitra bank sampah serta pengepul kaca. Material kemudian dipilih dan dikelompokkan berdasarkan kondisi serta warna alaminya, seperti hijau zamrud, biru, dan amber. Warna alami kaca tetap dipertahankan tanpa penambahan pewarna buatan.
+          </p>
+        </div>
+      </article>
+
+      <!-- TAHAP 2: CLEANING & WASHING -->
+      <article class="tahap-row">
+        <div class="tahap-img-box">
+          <img src="https://i.pinimg.com/1200x/b6/c3/8c/b6c38c12ec9505b03445a25544a4dd3d.jpg?auto=format&fit=crop&w=800&q=80" alt="Tahap 2: Cleaning & Washing Kaca">
+        </div>
+        <div class="tahap-content">
+          <span class="tahap-badge">TAHAP 02 · PEMBERSIHAN MATERIAL</span>
+          <h2 class="tahap-title">Glass Cleaning</h2>
+          <p class="tahap-desc">
+            Setiap pecahan kaca dibersihkan secara bertahap menggunakan air dan larutan pembersih untuk menghilangkan sisa label, perekat, debu, serta kotoran yang menempel. Setelah itu, kaca dibilas hingga bersih agar siap memasuki tahap pemotongan dan pembentukan.
+          </p>
+        </div>
+      </article>
+
+      <!-- TAHAP 3: GLASS CUTTING -->
+      <article class="tahap-row">
+        <div class="tahap-img-box">
+          <img src="https://i.pinimg.com/736x/f3/24/39/f3243962fef0e8b47f5a99a440742c36.jpg?auto=format&fit=crop&w=800&q=80" alt="Tahap 3: Pemotongan Kaca Presisi">
+        </div>
+        <div class="tahap-content">
+          <span class="tahap-badge">TAHAP 03 · PEMOTONGAN MATERIAL</span>
+          <h2 class="tahap-title">Glass Cutting</h2>
+          <p class="tahap-desc">
+            Setelah dibersihkan, pecahan kaca dipotong sesuai bentuk dan ukuran yang dibutuhkan untuk desain perhiasan. Proses ini dilakukan secara hati-hati menggunakan alat pemotong kaca agar menghasilkan potongan yang sesuai sebelum memasuki tahap penghalusan.
+          </p>
+        </div>
+      </article>
+
+      <!-- TAHAP 4: EDGE POLISHING -->
+      <article class="tahap-row">
+        <div class="tahap-img-box">
+          <img src="https://i.pinimg.com/1200x/a2/0b/25/a20b252563233a9b1b4af7b336b0898a.jpg?auto=format&fit=crop&w=800&q=80" alt="Tahap 4: Edge Polishing Kaca">
+        </div>
+        <div class="tahap-content">
+          <span class="tahap-badge">TAHAP 04 · PENGHALUSAN TEPI</span>
+          <h2 class="tahap-title">Edge Smoothing</h2>
+          <p class="tahap-desc">
+            Setelah dipotong, setiap sisi dan sudut kaca dihaluskan menggunakan alat pengasah khusus untuk menghilangkan bagian yang tajam dan tidak rata. Proses ini menghasilkan tepian yang lebih halus sehingga kaca lebih aman untuk ditangani, dipasang pada kerangka perhiasan, dan dikenakan.
+          </p>
+        </div>
+      </article>
+
+      <!-- TAHAP 5: FACETING -->
+      <article class="tahap-row">
+        <div class="tahap-img-box">
+          <img src="https://i.pinimg.com/1200x/e3/04/9e/e3049e62742fd49e7dc1326309fc438e.jpg?auto=format&fit=crop&w=800&q=80" alt="Tahap 5: Faceting Permata Kaca">
+        </div>
+        <div class="tahap-content">
+          <span class="tahap-badge">TAHAP 05 · PEMBENTUKAN FASET</span>
+          <h2 class="tahap-title">Glass Faceting</h2>
+          <p class="tahap-desc">
+            Kaca yang telah dipotong dan dihaluskan kemudian dibentuk menjadi bidang-bidang faset menggunakan alat khusus. Setiap sisi dikerjakan dengan sudut dan ukuran yang cermat agar mampu menangkap serta memantulkan cahaya, menghasilkan kilau dan karakter visual yang khas.
+          </p>
+        </div>
+      </article>
+
+      <!-- TAHAP 6: METAL FRAME CRAFTING -->
+      <article class="tahap-row">
+        <div class="tahap-img-box">
+          <img src="https://i.pinimg.com/1200x/f2/af/02/f2af025978ac9ca2629c36e14be70633.jpg?auto=format&fit=crop&w=800&q=80" alt="Tahap 6: Pembuatan Kerangka Logam">
+        </div>
+        <div class="tahap-content">
+          <span class="tahap-badge">TAHAP 06 · PEMBUATAN KERANGKA LOGAM</span>
+          <h2 class="tahap-title">METAL FRAME CRAFTING</h2>
+          <p class="tahap-desc">
+            Kerangka perhiasan dibuat menggunakan material logam pilihan, seperti perak 925 dan emas, sesuai desain yang diinginkan. Melalui keterampilan para perajin, logam dibentuk dan dirangkai menjadi dudukan yang disesuaikan dengan bentuk serta ukuran kaca agar dapat terpasang dengan baik.
+          </p>
+        </div>
+      </article>
+
+      <!-- TAHAP 7: STONE SETTING -->
+      <article class="tahap-row">
+        <div class="tahap-img-box">
+          <img src="https://i.pinimg.com/736x/ec/c7/8a/ecc78a2df60d9967663fa6538d155bab.jpg?auto=format&fit=crop&w=800&q=80" alt="Tahap 7: Pemasangan Batu Kaca ke Kerangka">
+        </div>
+        <div class="tahap-content">
+          <span class="tahap-badge">TAHAP 07 · PEMASANGAN BATU KACA</span>
+          <h2 class="tahap-title">Stone Setting</h2>
+          <p class="tahap-desc">
+            Batu kaca yang telah melalui proses pembentukan faset dipasang pada kerangka logam sesuai desain perhiasan. Dengan teknik pemasangan yang tepat, perajin memastikan posisi batu terpasang rapi, kokoh, dan sesuai dengan bentuk dudukannya.
+          </p>
+        </div>
+      </article>
+
+      <!-- TAHAP 8: FINAL FINISHING -->
+      <article class="tahap-row">
+        <div class="tahap-img-box">
+          <img src="https://i.pinimg.com/1200x/ce/e8/d4/cee8d4341c0a24a32cb8573a4f490854.jpg?auto=format&fit=crop&w=800&q=80" alt="Tahap 8: Final Finishing & Quality Control">
+        </div>
+        <div class="tahap-content">
+          <span class="tahap-badge">TAHAP 08 · PENYELESAIAN AKHIR</span>
+          <h2 class="tahap-title">Final Finishing</h2>
+          <p class="tahap-desc">
+            Setelah seluruh bagian terpasang, perhiasan dibersihkan dan dipoles untuk merapikan permukaan serta menonjolkan kilau materialnya. Pemeriksaan akhir dilakukan untuk memastikan pemasangan batu, sambungan logam, dan setiap detail pengerjaan berada dalam kondisi baik sebelum perhiasan dikemas dan siap dikenakan.
+          </p>
+        </div>
+      </article>
+    </div>
+      </div>
+    </details>
+
+    <!-- EXPAND 2: NON LIMBAH KACA -->
+    <details class="hm-expand" id="expand-non-limbah-kaca" data-expand="Non Limbah Kaca">
+      <summary>
+        <div>
+          <span class="hm-expand-eyebrow">Jalur 02 · Logam Mulia</span>
+          <h2 class="hm-expand-title">Non Limbah Kaca</h2>
+          <p class="hm-expand-sub">Perhiasan berbahan baku emas, perak, dan perunggu, dari lilin cetak hingga kilau akhir.</p>
+        </div>
+        <span class="hm-expand-arrow" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+        </span>
+      </summary>
+      <div class="hm-expand-body">
+        <div class="hm-material-grid">
+
+          <article class="hm-material-card">
+            <span class="hm-material-tag">Emas</span>
+            <h3>Pengecoran Lilin Hilang</h3>
+            <p>Emas umumnya dibentuk lewat pengecoran investment (lost-wax) atau pengerjaan mekanik untuk model berantai seperti kalung dan gelang.</p>
+            <ol class="hm-steps">
+              <li><strong>Master pola.</strong> Model induk dibuat dari logam, lalu dicetak ke karet lewat proses vulkanisir.</li>
+              <li><strong>Pola lilin.</strong> Lilin disuntikkan ke cetakan karet, lalu dirangkai menjadi pohon lilin.</li>
+              <li><strong>Cetakan gipsum.</strong> Pohon lilin ditanam dalam gipsum tahan panas, lalu dioven hingga lilin meleleh keluar.</li>
+              <li><strong>Peleburan &amp; pengecoran.</strong> Emas paduan dilebur dan dituang ke rongga cetakan, biasanya dengan mesin vakum.</li>
+              <li><strong>Finishing.</strong> Cetakan dilepas, tangkai dipotong, lalu dirapikan, dipoles, dan dipasangi batu.</li>
+            </ol>
+          </article>
+
+          <article class="hm-material-card">
+            <span class="hm-material-tag">Perak</span>
+            <h3>Tempa &amp; Tatah Tangan</h3>
+            <p>Mengikuti tradisi kriya perak Kotagede: dibentuk dengan menempa, mengukir, dan merangkai kawat halus (filigri).</p>
+            <ol class="hm-steps">
+              <li><strong>Peleburan &amp; penempaan.</strong> Perak dilebur menjadi batang, lalu ditempa atau ditarik menjadi lembaran dan kawat.</li>
+              <li><strong>Pembentukan.</strong> Lembaran dipotong dan dibentuk; kawat halus dipilin menjadi pola filigri.</li>
+              <li><strong>Pematrian.</strong> Bagian-bagian disambung dengan solder menjadi satu rangka perhiasan.</li>
+              <li><strong>Tatah &amp; ukir.</strong> Motif dipahat tangan di permukaan untuk membangun detail dan karakter.</li>
+              <li><strong>Finishing.</strong> Diamplas, dipoles, lalu diberi patina atau pelapisan sesuai tampilan yang diinginkan.</li>
+            </ol>
+          </article>
+
+          <article class="hm-material-card">
+            <span class="hm-material-tag">Perunggu</span>
+            <h3>Cor &amp; Patina</h3>
+            <p>Perunggu, paduan tembaga dan timah, dicor dengan teknik lilin hilang, lalu diberi warna lewat patina.</p>
+            <ol class="hm-steps">
+              <li><strong>Model lilin.</strong> Bentuk dipahat dalam lilin, diberi saluran tuang, lalu diselimuti cetakan keramik atau gipsum.</li>
+              <li><strong>Buang lilin.</strong> Cetakan dipanaskan sehingga lilin meleleh dan meninggalkan rongga kosong.</li>
+              <li><strong>Penuangan.</strong> Perunggu cair dituang ke rongga, lalu dibiarkan membeku dan dingin.</li>
+              <li><strong>Pembersihan.</strong> Cetakan dipecah, saluran dipotong, dan cacat kecil dirapikan lewat chasing atau pengelasan.</li>
+              <li><strong>Patina.</strong> Warna hijau, cokelat, atau hitam dibuat dengan reaksi kimia, lalu dilindungi lapisan lilin.</li>
+            </ol>
+          </article>
+
+        </div>
+      </div>
+    </details>
+    </div>
+
+
+    <div class="kontainer">
+      <div class="cta-finish-wrap">
+        <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--color-brown); display: block; margin-bottom: 8px;">BEYOND THE MAKING PROCESS</span>
+        <h2 style="font-family: var(--font-heading); font-size: 32px; color: var(--color-forest); margin: 0 0 16px;">Dari Kaca Menjadi Karya Perhiasan</h2>
+        <p style="font-size: 15px; color: #666; max-width: 600px; margin: 0 auto 28px; line-height: 1.7;">
+        Setiap proses memberikan nilai baru pada material kaca yang sebelumnya terbuang. Kenali lebih jauh nilai di balik pemanfaatannya atau jelajahi koleksi perhiasan Artistica dengan beragam material dan karakter desain.
+        </p>
+        <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+          <a href="glasswaste-value.html" class="tombol-sekunder btn-lanjut-cerita" data-nav="Glass Waste Value?">JELAJAHI NILAI KACA &rarr;</a>
+          <a href="collection.html" id="btn-ke-koleksi" class="tombol-utama btn-ke-koleksi" data-nav="Collection">LIHAT SEMUA KOLEKSI &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer Resmi -->
+  <footer class="footer-utama" style="background: #25382E; color: #FFF; padding: 64px 0 32px; border-top: 1px solid rgba(255,255,255,0.1);">
+    <div class="kontainer">
+      <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 48px;">
+        <div>
+          <h3 style="font-family: var(--font-heading); font-size: 26px; color: #FFF; margin: 0 0 12px;">Artistica Jewelry</h3>
+          <p style="font-size: 14px; color: #A8B5A0; max-width: 360px; line-height: 1.7; margin-bottom: 20px;">
+            Studio perhiasan tangan berkelanjutan berbasis di Surabaya, Indonesia. Mengolah material kaca daur ulang menjadi perhiasan bermakna tinggi sejak 2003.
+          </p>
+          <div style="font-size: 13.5px; color: #E8DDCD; line-height: 2;">
+            <div>Instagram: @artisticajewelry | TikTok: @artisticajewelry</div>
+            <div>Email: order@artisticaindo.com | WhatsApp: +62 817 0355 3530</div>
+          </div>
+        </div>
+        <div>
+          <h4 style="font-family: var(--font-heading); font-size: 18px; color: #FFF; margin: 0 0 16px;">Navigasi</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; font-size: 13.5px; line-height: 2.2; color: #A8B5A0;">
+            <li><a href="index.html" style="color: inherit;">Home</a></li>
+            <li><a href="how-its-made.html" style="color: inherit;">How It's Made</a></li>
+            <li><a href="glasswaste-value.html" style="color: inherit;">Glass Waste Value?</a></li>
+            <li><a href="collection.html" style="color: inherit;">Collection</a></li>
+            <li><a href="the-glass-collection.html" style="color: inherit;">The Glass Collection</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="font-family: var(--font-heading); font-size: 18px; color: #FFF; margin: 0 0 16px;">Info Kemitraan</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; font-size: 13.5px; line-height: 2.2; color: #A8B5A0;">
+            <li><a href="wholesale.html" style="color: inherit;">Wholesale B2B</a></li>
+            <li><a href="jewelry-class.html" style="color: inherit;">Jewelry Class Surabaya</a></li>
+            <li><a href="reviews.html" style="color: inherit;">Customer Reviews</a></li>
+            <li><a href="our-story.html" style="color: inherit;">Our Story</a></li>
+          </ul>
+        </div>
+      </div>
+      <div style="border-top: 1px solid rgba(255,255,255,0.12); padding-top: 24px; text-align: center; font-size: 12px; color: #8F9D95;">
+        &copy; 2026 Artistica Jewelry · Prototipe Riset Desain Berkelanjutan · Semua foto proses kerja berlabel representatif
+      </div>
+    </div>
+  </footer>
+
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // Catat setiap kali pengunjung membuka atau menutup panel Limbah Kaca / Non Limbah Kaca
+    document.querySelectorAll('.hm-expand').forEach(function (el) {
+      el.addEventListener('toggle', function () {
+        if (typeof catat === 'function') {
+          catat('how_its_made_expand', el.dataset.expand + ' | ' + (el.open ? 'dibuka' : 'ditutup'));
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,606 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Artistica Jewelry · Sustainable Handcrafted Fine Jewelry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Styling Tambahan Editorial Home */
+    .sec-story-editorial {
+      padding: 96px 0;
+      border-bottom: 1px solid var(--color-card-border);
+    }
+    .cat-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+    @media (max-width: 900px) {
+      .cat-cards-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .cat-cards-grid { grid-template-columns: 1fr; }
+    }
+    .card-cat-link {
+      background: #FFF;
+      border: 1px solid var(--color-card-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow-subtle);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-cat-link:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-medium);
+      border-color: var(--color-sage);
+    }
+    .card-cat-photo {
+      height: 220px;
+      background: #EAE5DC;
+      overflow: hidden;
+    }
+    .card-cat-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .card-cat-link:hover .card-cat-photo img {
+      transform: scale(1.05);
+    }
+    .card-cat-info {
+      padding: 20px;
+      text-align: center;
+    }
+    .card-cat-info h3 {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      margin: 0 0 6px;
+      color: var(--color-forest);
+    }
+    .card-cat-info span {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-brown);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .glass-featured-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 40px;
+    }
+    @media (max-width: 800px) {
+      .glass-featured-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar (9 Item Sesuai Mandat, Sticky & Transparent di Hero) -->
+  <header class="navbar-utama navbar-transparent" id="header-navbar">
+    <div class="nav-isi">
+      <a href="index.html" class="brand-logo" data-nav="Home">
+        <span class="brand-nama">ARTISTICA</span>
+        <span class="brand-tagline">Sustainable Jewelry</span>
+      </a>
+
+      <!-- Menu Navigasi Desktop 9 Menu Sesuai Urutan Mandat -->
+      <nav class="nav-links" id="nav-links-desktop">
+        <a href="index.html" class="nav-link aktif" data-nav="Home">Home</a>
+        <a href="how-its-made.html" class="nav-link nav-khusus-b" data-nav="How It's Made">How It's Made</a>
+        <a href="glasswaste-value.html" class="nav-link nav-khusus-b" data-nav="Glasswaste Value?">Glasswaste Value?</a>
+        <a href="collection.html" class="nav-link" data-nav="Collection">Collection</a>
+        <a href="the-glass-collection.html" class="nav-link" data-nav="The Glass Collection">The Glass Collection</a>
+        <a href="wholesale.html" class="nav-link" data-nav="Wholesales">Wholesales</a>
+        <a href="jewelry-class.html" class="nav-link" data-nav="Jewelry Class">Jewelry Class</a>
+        <a href="reviews.html" class="nav-link" data-nav="Review">Review</a>
+        <a href="our-story.html" class="nav-link" data-nav="Our Story">Our Story</a>
+      </nav>
+
+      <div class="nav-aksi-kanan">
+        <div class="nav-favorit-counter" title="Jumlah Favorit" aria-label="Jumlah Produk Favorit">
+          <span class="icon-favorit">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0 7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </span>
+          <span class="jumlah-favorit" id="badge-jumlah-favorit">0</span>
+        </div>
+
+        <button type="button" class="btn-hamburger" id="btn-hamburger" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="nav-drawer-mobile">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Drawer Mobile -->
+    <div id="nav-drawer-mobile" class="nav-drawer-mobile" aria-hidden="true">
+      <nav class="nav-links-mobile">
+        <a href="index.html" class="nav-link-mobile aktif" data-nav="Home">Home</a>
+        <a href="how-its-made.html" class="nav-link-mobile nav-khusus-b" data-nav="How It's Made">How It's Made</a>
+        <a href="glasswaste-value.html" class="nav-link-mobile nav-khusus-b" data-nav="Glasswaste Value?">Glasswaste Value?</a>
+        <a href="collection.html" class="nav-link-mobile" data-nav="Collection">Collection</a>
+        <a href="the-glass-collection.html" class="nav-link-mobile" data-nav="The Glass Collection">The Glass Collection</a>
+        <a href="wholesale.html" class="nav-link-mobile" data-nav="Wholesales">Wholesales</a>
+        <a href="jewelry-class.html" class="nav-link-mobile" data-nav="Jewelry Class">Jewelry Class</a>
+        <a href="reviews.html" class="nav-link-mobile" data-nav="Review">Review</a>
+        <a href="our-story.html" class="nav-link-mobile" data-nav="Our Story">Our Story</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION 1: HERO EDITORIAL FULL-SCREEN 4-LAYER -->
+    <section class="hero-layered-wrapper">
+      <!-- Layer 1: Background Utama Full Viewport Cover -->
+      <div class="hero-layer-1-bg" aria-hidden="true"></div>
+
+      <!-- Layer 2: Glass Waste Artistic Refraction & Shards -->
+      <div class="hero-layer-2-glass" aria-hidden="true">
+        <!-- Komposisi Faset Pecahan Kaca Alami SVG -->
+        <svg class="glass-facet-art" style="top: 18%; left: 8%; width: 140px; height: 140px;" viewBox="0 0 100 100">
+          <polygon points="50,5 92,28 78,85 22,85 8,28" fill="rgba(168,181,160,0.35)" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" />
+          <polygon points="50,5 50,55 78,85" fill="rgba(232,221,205,0.3)" />
+          <polygon points="50,5 22,85 50,55" fill="rgba(161,123,96,0.25)" />
+        </svg>
+
+        <svg class="glass-facet-art" style="top: 60%; right: 10%; width: 180px; height: 180px;" viewBox="0 0 120 120">
+          <polygon points="60,10 110,40 95,105 25,105 10,40" fill="rgba(52,75,63,0.35)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" />
+          <polygon points="60,10 60,65 95,105" fill="rgba(168,181,160,0.3)" />
+          <polygon points="60,10 25,105 60,65" fill="rgba(247,244,238,0.25)" />
+        </svg>
+
+        <svg class="glass-facet-art" style="bottom: 12%; left: 16%; width: 110px; height: 110px;" viewBox="0 0 90 90">
+          <polygon points="45,5 82,25 70,80 20,80 8,25" fill="rgba(161,123,96,0.3)" stroke="rgba(255,255,255,0.35)" stroke-width="1.2" />
+        </svg>
+      </div>
+
+      <!-- Layer 3: Contrast Overlay & Soft Vignette -->
+      <div class="hero-layer-3-overlay" aria-hidden="true"></div>
+
+      <!-- Layer 4: Typography & Content (Serif Playfair + Montserrat) -->
+      <div class="hero-layer-4-content">
+        <span class="hero-eyebrow-pill">
+          </svg>
+          HANDCRAFTED JEWELRY
+        </span>
+
+        <h1 class="hero-title-main">
+          Jewelry with Character, Crafted with Care.
+        </h1>
+
+        <p class="hero-desc-main">
+          Jelajahi beragam perhiasan yang dibuat dari material pilihan, melalui kreativitas dan keterampilan tangan para perajin kami. Kenali proses pengerjaan di balik koleksi Artistica, termasuk karya perhiasan berbahan kaca daur ulang.
+
+        <!-- Tombol Utama How It's Made Sesuai Mandat Revisi -->
+        <div>
+          <a href="#how-its-made" id="tombol-hero-how" class="hero-btn-how" data-nav="How It's Made (Hero Scroll)">
+            HOW IT'S MADE &darr;
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: HOW IT'S MADE (5 INTERACTIVE STORYTELLING CARDS) -->
+    <section class="sec-story-editorial" id="how-its-made" style="background: var(--color-white);">
+      <div class="kontainer">
+        <div style="text-align: center; max-width: 720px; margin: 0 auto;">
+          <span style="color: var(--color-brown); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">THE MAKING PROCESS</span>
+          <h2 style="font-family: var(--font-heading); font-size: clamp(30px, 4vw, 42px); color: var(--color-forest); margin: 8px 0 16px;">
+            How it's Made
+          </h2>
+          <p style="font-size: 15.5px; color: #555555; line-height: 1.8;">
+           Temukan perjalanan di balik koleksi perhiasan kaca daur ulang Artistica, mulai dari pemilihan pecahan kaca hingga menjadi perhiasan dengan karakter tersendiri. Saksikan bagaimana para perajin kami mengolah setiap material melalui keterampilan tangan, ketelitian, dan perhatian pada setiap detail.</p>
+          <p style="font-size: 13px; color: var(--color-brown); font-style: italic; margin-top: 8px;">
+          </p>
+        </div>
+
+        <!-- 5 Interactive Cards Grid -->
+        <div class="story-cards-5">
+          <!-- Card 1: Glass Waste -->
+          <button type="button" class="story-card-btn" data-step="1" aria-label="Buka narasi Tahap 1: Glass Waste">
+            <div class="story-card-thumb">
+              <img src="https://i.pinimg.com/736x/82/5d/8c/825d8c3555e11456410fe6b11e7c6f30.jpg?auto=format&fit=crop&w=600&q=80" alt="Pecahan Kaca Limbah di Pesisir">
+              <span class="story-card-badge">01</span>
+            </div>
+            <div class="story-card-body">
+              <span class="story-card-step-num">MATERIAL COLLECTION</span>
+              <h3 class="story-card-title">Pengumpulan Material</h3>
+              <p class="story-card-snippet">Pecahan kaca dikumpulkan dari bank sampah untuk dimanfaatkan kembali sebagai material dasar pembuatan perhiasan.</p>
+              <div class="story-card-action">
+                <span>Pelajari Kisah</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
+              </div>
+            </div>
+          </button>
+
+          <!-- Card 2: Selection -->
+          <button type="button" class="story-card-btn" data-step="2" aria-label="Buka narasi Tahap 2: Selection">
+            <div class="story-card-thumb">
+              <img src="https://i.pinimg.com/1200x/b6/c3/8c/b6c38c12ec9505b03445a25544a4dd3d.jpg?auto=format&fit=crop&w=600&q=80" alt="Kurasi Warna Pecahan Kaca">
+              <span class="story-card-badge">02</span>
+            </div>
+            <div class="story-card-body">
+              <span class="story-card-step-num">CLEANING PROCESS</span>
+              <h3 class="story-card-title">Pembersihan Kaca</h3>
+              <p class="story-card-snippet">Pecahan kaca dibersihkan secara menyeluruh untuk menghilangkan kotoran dan sisa material yang menempel sebelum memasuki proses pengerjaan.</p>
+              <div class="story-card-action">
+                <span>Pelajari Kisah</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
+              </div>
+            </div>
+          </button>
+
+          <!-- Card 3: Transformation -->
+          <button type="button" class="story-card-btn" data-step="3" aria-label="Buka narasi Tahap 3: Transformation">
+            <div class="story-card-thumb">
+              <img src="https://i.pinimg.com/1200x/a2/0b/25/a20b252563233a9b1b4af7b336b0898a.jpg?auto=format&fit=crop&w=600&q=80" alt="Pengasahan Lapidary Kaca">
+              <span class="story-card-badge">03</span>
+            </div>
+            <div class="story-card-body">
+              <span class="story-card-step-num">CUTTING & SMOOTHING</span>
+              <h3 class="story-card-title">Pemotongan dan Penghalusan</h3>
+              <p class="story-card-snippet">Kaca dipotong sesuai bentuk yang diinginkan, kemudian bagian tepinya dipoles hingga halus dan tidak lagi tajam.</p>
+              <div class="story-card-action">
+                <span>Pelajari Kisah</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
+              </div>
+            </div>
+          </button>
+
+          <!-- Card 4: Crafting -->
+          <button type="button" class="story-card-btn" data-step="4" aria-label="Buka narasi Tahap 4: Crafting">
+            <div class="story-card-thumb">
+              <img src="https://i.pinimg.com/736x/f3/24/39/f3243962fef0e8b47f5a99a440742c36.jpg?auto=format&fit=crop&w=600&q=80" alt="Penempaan Perak 925 di Workshop">
+              <span class="story-card-badge">04</span>
+            </div>
+            <div class="story-card-body">
+              <span class="story-card-step-num">PRECISION FACETING</span>
+              <h3 class="story-card-title">Pembentukan Faset</h3>
+              <p class="story-card-snippet">Permukaan kaca dibentuk dengan teknik faset presisi untuk menghasilkan bidang-bidang pantulan cahaya yang memberikan kilau menyerupai batu permata.</p>
+              <div class="story-card-action">
+                <span>Pelajari Kisah</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
+              </div>
+            </div>
+          </button>
+
+          <!-- Card 5: Finished Jewelry -->
+          <button type="button" class="story-card-btn" data-step="5" aria-label="Buka narasi Tahap 5: Finished Jewelry">
+            <div class="story-card-thumb">
+              <img src="https://i.pinimg.com/736x/2d/cb/4b/2dcb4b7e939d69495801cfa104712711.jpg?auto=format&fit=crop&w=600&q=80" alt="Perhiasan Selesai Dipoles Mengkilap">
+              <span class="story-card-badge">05</span>
+            </div>
+            <div class="story-card-body">
+              <span class="story-card-step-num">JEWELRY CRAFTING & FINISHING</span>
+              <h3 class="story-card-title">Perakitan dan Penyelesaian Perhiasan</h3>
+              <p class="story-card-snippet">Kerangka perhiasan dibuat dari material logam sesuai desain. Batu kaca kemudian dipasang pada kerangka, dilanjutkan dengan proses finishing untuk menghasilkan perhiasan yang siap dikenakan.</p>
+              <div class="story-card-action">
+                <span>Pelajari Kisah</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SUBSECTION "VALUE OF WASTE" (FROM WASTE TO WORTH) -->
+    <section class="sec-waste-to-worth">
+      <div class="kontainer">
+        <div class="worth-header">
+          <span class="worth-eyebrow">OUR SUSTAINABILITY INITIATIVE</span>
+          <h2 class="worth-title">From Waste to Worth</h2>
+          <p class="worth-subtitle">"A new perspective on materials, crafted into something worth keeping."</p>
+        </div>
+
+        <div class="worth-editorial-grid">
+          <div class="worth-narrative-text">
+            <p>
+             Di balik sebagian karya Artistica Jewelry, terdapat perjalanan material kaca yang sebelumnya tidak lagi digunakan. Melalui ketelitian dan keterampilan tangan para perajin, material tersebut diolah kembali menjadi elemen perhiasan dengan warna, karakter, dan keunikan tersendiri.
+            </p>
+            <p>
+              Inisiatif ini merupakan salah satu wujud komitmen Artistica dalam mengeksplorasi material secara lebih bertanggung jawab, menghadirkan keindahan sekaligus nilai baru pada sesuatu yang sebelumnya terabaikan.
+            </p>
+            <div class="worth-quote-box">
+              <p>"Setiap pecahan kaca memiliki karakter tersendiri. Melalui keterampilan tangan, perbedaan itu menjadi bagian dari keindahan setiap karya."</p>
+              <span class="worth-quote-author">ARTISTICA JEWELRY · SURABAYA</span>
+            </div>
+            <p>
+            </p>
+          </div>
+
+          <div>
+            <div class="photo-frame-wrap" style="box-shadow: 0 16px 36px rgba(52, 75, 63, 0.12);">
+              <img src="https://i.pinimg.com/736x/63/e1/79/63e17915bf2e59b67241aca37fdd16c7.jpg?auto=format&fit=crop&w=800&q=80" alt="Kemewahan Berkelanjutan Perhiasan Kaca">
+            </div>
+            <div style="margin-top: 24px; text-align: center;">
+              <a href="glasswaste-value.html" class="tombol-sekunder" data-nav="The Glasswaste Value?">
+                BACA SELENGKAPNYA: THE GLASSWASTE VALUE &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: TIGA ASPEK (VALUE, IMPACT, MEANING) -->
+    <section class="sec-three-aspects">
+      <div class="kontainer">
+        <div class="aspects-header">
+          <span style="color: var(--color-brown); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">ARTISTICA JEWELRY</span>
+          <h2 style="font-family: var(--font-heading); font-size: clamp(30px, 4vw, 40px); color: var(--color-forest); margin: 8px 0 12px;">
+            Lebih dari Sekadar Perhiasan
+          </h2>
+          <p style="font-size: 15px; color: #666666;">
+           Setiap karya menghadirkan keunikan material, ketelitian pengerjaan tangan, dan nilai keberlanjutan. Memberikan Anda perhiasan yang tidak hanya indah dikenakan, tetapi juga memiliki cerita dan makna tersendiri.
+          </p>
+        </div>
+
+        <div class="aspects-grid-3">
+          <!-- Panel 1: VALUE -->
+          <div class="aspect-panel">
+            <div class="aspect-icon-wrap">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 3h12l4 6-10 13L2 9z"></path>
+                <path d="M11 3L8 9l4 13 4-13-3-6"></path>
+                <path d="M2 9h20"></path>
+              </svg>
+            </div>
+            <span class="aspect-tag">01</span>
+            <h3 class="aspect-title">Unique Material</h3>
+            <p class="aspect-desc">
+              Keunikan warna, tekstur, dan karakter material menjadikan setiap karya memiliki daya tarik tersendiri.
+            </p>
+          </div>
+
+          <!-- Panel 2: IMPACT -->
+          <div class="aspect-panel">
+            <div class="aspect-icon-wrap">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <span class="aspect-tag">02</span>
+            <h3 class="aspect-title">Handcrafted Quality</h3>
+            <p class="aspect-desc">
+              Dikerjakan dengan ketelitian dan keterampilan tangan pengrajin untuk menghasilkan detail serta kualitas pengerjaan yang diperhatikan.
+            </p>
+          </div>
+
+          <!-- Panel 3: MEANING -->
+          <div class="aspect-panel">
+            <div class="aspect-icon-wrap">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </div>
+            <span class="aspect-tag">03</span>
+            <h3 class="aspect-title">Sustainable Choice</h3>
+            <p class="aspect-desc">
+              Memilih perhiasan dengan material yang dimanfaatkan kembali sebagai bagian dari gaya hidup yang lebih peduli terhadap lingkungan.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: SHOP BY CATEGORY -->
+    <section class="sec-story-editorial" style="background: var(--color-white);">
+      <div class="kontainer">
+        <div style="text-align: center; max-width: 680corepx; margin: 0 auto;">
+          <h2 style="font-family: var(--font-heading); font-size: 36px; color: var(--color-forest); margin: 8px 0 12px;">Explore Our Jewelry</h2>
+          <p style="font-size: 15px; color: #666;">Jelajahi beragam pilihan perhiasan yang dirancang untuk mencerminkan karakter dan gaya personal Anda.</p>
+        </div>
+
+        <div class="cat-cards-grid">
+          <a href="catalog-rings.html" class="card-cat-link" data-nav="Katalog Rings">
+            <div class="card-cat-photo">
+              <img src="https://i.pinimg.com/1200x/47/98/71/479871edd30bf796b3f666036cbdf6e0.jpg?auto=format&fit=crop&w=600&q=80" alt="Kategori Rings">
+            </div>
+            <div class="card-cat-info">
+              <h3>Rings</h3>
+       
+            </div>
+          </a>
+
+          <a href="catalog-necklaces.html" class="card-cat-link" data-nav="Katalog Necklaces">
+            <div class="card-cat-photo">
+              <img src="https://i.pinimg.com/1200x/fd/d0/3d/fdd03d50228f2b3003f3bcdcae03eff7.jpg?auto=format&fit=crop&w=600&q=80" alt="Kategori Necklaces">
+            </div>
+            <div class="card-cat-info">
+              <h3>Necklaces</h3>
+         
+            </div>
+          </a>
+
+          <a href="catalog-bracelets.html" class="card-cat-link" data-nav="Katalog Bracelets">
+            <div class="card-cat-photo">
+              <img src="https://i.pinimg.com/736x/61/71/da/6171da59413e39e3eaa48c04045a6aa5.jpg?auto=format&fit=crop&w=600&q=80" alt="Kategori Bracelets">
+            </div>
+            <div class="card-cat-info">
+              <h3>Bracelets</h3>
+            
+            </div>
+          </a>
+
+          <a href="catalog-earrings.html" class="card-cat-link" data-nav="Katalog Earrings">
+            <div class="card-cat-photo">
+              <img src="https://i.pinimg.com/1200x/b8/eb/1d/b8eb1dc88d1fa58192c78bbfa23aa3ba.jpg?auto=format&fit=crop&w=600&q=80" alt="Kategori Earrings">
+            </div>
+            <div class="card-cat-info">
+              <h3>Earrings</h3>
+            
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: THE GLASS COLLECTION HIGHLIGHT -->
+    <section class="sec-story-editorial" style="background: #FAF8F4;">
+      <div class="kontainer">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 32px;">
+          <div>
+            <span style="color: var(--color-brown); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px;">ARTISTICA'S SIGNATURE MATERIAL</span>
+            <h2 style="font-family: var(--font-heading); font-size: 36px; color: var(--color-forest); margin: 6px 0 0;">The Recycled Glass Collection</h2>
+          </div>
+          <a href="the-glass-collection.html" class="tombol-utama" style="padding: 12px 28px;" data-nav="The Glass Collection">VIEW ALL GLASS &rarr;</a>
+        </div>
+
+        <div class="glass-featured-grid">
+          <!-- Glass Item 1 -->
+          <div class="dash-card" style="padding: 0; overflow: hidden; border: 1px solid var(--color-card-border);">
+            <div style="height: 240px; background: #E8DDCD; overflow: hidden;">
+              <img src="https://i.pinimg.com/1200x/60/64/64/6064642284d92725c40da2ca94e6e03c.jpg?auto=format&fit=crop&w=600&q=80" style="width: 100%; height: 100%; object-fit: cover;" alt="Glass Necklace">
+            </div>
+            <div style="padding: 24px;">
+              <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--color-brown); letter-spacing: 1px;">Glass Necklace</span>
+              <h3 style="font-family: var(--font-heading); font-size: 21px; margin: 6px 0 8px; color: var(--color-forest);">Kalung Embun</h3>
+              <p style="font-size: 13px; color: #666; margin-bottom: 16px;">Liontin kaca daur ulang bernuansa biru lapis lazuli, dipadukan dengan rantai perak 925 untuk tampilan yang anggun dan berkarakter.</p>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-weight: 700; color: var(--color-forest); font-size: 16px;">Rp 520.000</span>
+                <a href="product-detail.html?id=kalung-embun" class="tombol-sekunder" style="padding: 8px 16px; font-size: 12px;">Detail Produk</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Glass Item 2 -->
+          <div class="dash-card" style="padding: 0; overflow: hidden; border: 1px solid var(--color-card-border);">
+            <div style="height: 240px; background: #E8DDCD; overflow: hidden;">
+              <img src="https://i.pinimg.com/1200x/68/a3/5f/68a35f22542d9520a22ac1965450d8ec.jpg?auto=format&fit=crop&w=600&q=80" style="width: 100%; height: 100%; object-fit: cover;" alt="Glass Bracelet">
+            </div>
+            <div style="padding: 24px;">
+              <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--color-brown); letter-spacing: 1px;">Glass Bracelet</span>
+              <h3 style="font-family: var(--font-heading); font-size: 21px; margin: 6px 0 8px; color: var(--color-forest);">Gelang Rimba</h3>
+              <p style="font-size: 13px; color: #666; margin-bottom: 16px;">Detail kaca daur ulang dalam perpaduan warna alam, dirangkai pada rantai bernuansa emas untuk menghadirkan sentuhan warna yang khas.</p>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-weight: 700; color: var(--color-forest); font-size: 16px;">Rp 480.000</span>
+                <a href="product-detail.html?id=gelang-rimba" class="tombol-sekunder" style="padding: 8px 16px; font-size: 12px;">Detail Produk</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Glass Item 3 -->
+          <div class="dash-card" style="padding: 0; overflow: hidden; border: 1px solid var(--color-card-border);">
+            <div style="height: 240px; background: #E8DDCD; overflow: hidden;">
+              <img src="https://i.pinimg.com/736x/e3/8c/e1/e38ce17827cf70a77f38e5f7b49250e9.jpg?auto=format&fit=crop&w=600&q=80" style="width: 100%; height: 100%; object-fit: cover;" alt="Glass Ring">
+            </div>
+            <div style="padding: 24px;">
+              <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--color-brown); letter-spacing: 1px;">Glass Ring</span>
+              <h3 style="font-family: var(--font-heading); font-size: 21px; margin: 6px 0 8px; color: var(--color-forest);">Cincin Tirta</h3>
+              <p style="font-size: 13px; color: #666; margin-bottom: 16px;">Perpaduan kaca daur ulang dengan beragam warna dan faset, dipadukan dengan rangka perak 925 yang memberikan karakter unik pada setiap detailnya.</p>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-weight: 700; color: var(--color-forest); font-size: 16px;">Rp 450.000</span>
+                <a href="product-detail.html?id=cincin-tirta" class="tombol-sekunder" style="padding: 8px 16px; font-size: 12px;">Detail Produk</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Interactive Story Detail Modal (Expandable Reveal) -->
+  <div id="story-modal-overlay" class="story-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-story-title" aria-hidden="true">
+    <div class="story-modal-card">
+      <button type="button" class="story-modal-close-btn" id="btn-close-story-modal" aria-label="Tutup jendela narasi">&times;</button>
+      <div class="story-modal-photo">
+        <img id="modal-story-img" src="" alt="Foto Storytelling Proses Pembuatan">
+      </div>
+      <div class="story-modal-content">
+        <span id="modal-story-badge" class="hero-eyebrow-pill" style="background: rgba(52,75,63,0.12); color: var(--color-forest); border-color: rgba(52,75,63,0.25);">Tahap 01</span>
+        <h3 id="modal-story-title" style="font-family: var(--font-heading); font-size: 28px; color: var(--color-forest); margin: 12px 0 16px;">Judul Tahap</h3>
+        <p id="modal-story-desc" style="font-size: 15.5px; line-height: 1.85; color: #4A4A4A; margin-bottom: 24px;">Narasi lengkap.</p>
+        <div style="display: flex; justify-content: flex-end;">
+          <button type="button" class="tombol-utama" id="btn-modal-done" style="padding: 10px 24px; font-size: 12.5px;">Lanjutkan Menjelajah &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Resmi Sesuai Mandat -->
+  <footer class="footer-utama" style="background: #25382E; color: #FFF; padding: 64px 0 32px; border-top: 1px solid rgba(255,255,255,0.1);">
+    <div class="kontainer">
+      <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 48px;">
+        <div>
+         
+            SHOP <p></p> 
+All Products <p></p>
+Rings <p></p>
+Necklaces <p></p>
+Earrings <p></p>
+Bracelets <p></p>
+        </div>
+
+        <div>
+          Services <p></p>
+Custom Design <p></p>
+Wholesale <p></p>
+Halal Certified <p></p>
+Jewelry Class <p></p>
+Custom Perhiasan Surabaya <p></p>
+        </div>
+
+        <div>
+        Instagram: @artisticajewelry <p></p>
+TikTok: @artisticajewelry <p></p>
+Email: order@artisticaindo.com <p></p>
+WhatsApp: +62 817 0355 3530
+        </div>
+      </div>
+
+      <div style="border-top: 1px solid rgba(255,255,255,0.12); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 12px; color: #8F9D95;">
+        <div> ARTISTICA JEWELRY</div>
+        <div>Prototipe Riset Desain Interaksi · Tugas Vibe Coding TMD S-2 Desain ITS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Aside Panel Peneliti (Hidden Otomatis untuk Peserta) -->
+  <aside class="panel-peneliti-wrapper" style="display: none;">
+    <details id="panel-peneliti" class="panel-peneliti">
+      <summary class="panel-peneliti-summary">
+        <span class="summary-title">⚙ Panel Peneliti (Data &amp; Log Pengujian)</span>
+        <span class="summary-badge" id="badge-total-log">0 log</span>
+      </summary>
+      <div class="panel-peneliti-body">
+        <div class="peneliti-info-bar">
+          <div class="peneliti-stat"><span>Kode Peserta:</span> <strong id="info-kode-peserta">-</strong></div>
+          <div class="peneliti-stat"><span>Kondisi Aktif:</span> <strong id="info-kondisi-aktif">-</strong></div>
+          <div class="peneliti-stat"><span>Waktu Berjalan:</span> <strong id="info-waktu-ms">0 detik</strong></div>
+        </div>
+        <div class="peneliti-aksi-bar">
+          <a href="researcher-dashboard.html" class="tombol-utama tombol-kecil" style="text-decoration: none;">Buka Full Dashboard</a>
+          <button type="button" id="tombol-unduh" class="tombol-utama tombol-kecil">Unduh CSV</button>
+          <button type="button" id="tombol-hapus" class="tombol-bahaya tombol-kecil">Hapus Log</button>
+        </div>
+        <div class="tabel-log-scroll">
+          <table class="tabel-log">
+            <thead>
+              <tr><th>Waktu (WIB)</th><th>Peserta</th><th>Kondisi</th><th>Kejadian</th><th>Jumlah Klik</th><th>Status Tugas</th><th>Detik</th></tr>
+            </thead>
+            <tbody id="isi-log"></tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+  </aside>
+
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
